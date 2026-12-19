@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>โก๋แจ็คไก่ทอด | สมาชิก</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+:root{--red:#E11D2A;--yel:#FFC21A;--bg:#0d0d0d;--card:#1b1b1b;--pur:#7B2CBF;--pink:#EC4899;--mut:#9a9a9a}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Kanit',sans-serif}
+body{background:var(--bg) radial-gradient(circle at 20% 0,#3a0a0e 0,transparent 55%);color:#fff;padding-bottom:84px;min-height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.logo{font-weight:800;font-size:24px;line-height:1}.logo b{color:var(--yel);display:block}
+.page{display:none;padding:0 14px 20px}.page.on{display:block}
+h2{margin:6px 0 12px}h3{margin:20px 0 10px;font-size:17px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:600;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.yel{background:var(--yel);color:#111}.btn.blk{background:#000;border:1px solid #444}.btn.full{width:100%;margin-top:10px}.btn.sm{padding:6px 12px;font-size:13px}.btn:disabled{opacity:.35}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.muted{color:var(--mut)}.center{text-align:center}
+.mcard{border-radius:20px;padding:18px;background:linear-gradient(135deg,#E11D2A,#7a0710);box-shadow:0 10px 30px #E11D2A44}
+.tier-Cool{background:linear-gradient(135deg,#7B2CBF,#3c0d66)}.tier-Power{background:linear-gradient(135deg,#ff7a00,#E11D2A)}
+.tier-King{background:linear-gradient(135deg,#222,#000);border:2px solid #d4a017}
+.mc-top{display:flex;align-items:center;gap:10px}.mc-top img{width:48px;height:48px;border-radius:50%;border:2px solid #fff}
+.mc-id{font-size:12px;opacity:.85;letter-spacing:1px}
+.badge{margin-left:auto;background:#000a;color:var(--yel);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600}
+.mc-pts{margin:12px 0 4px}.mc-pts b{font-size:44px;font-weight:800;color:var(--yel)}
+.bar{height:8px;background:#0005;border-radius:8px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--yel)}
+.mcard small{display:block;opacity:.9;font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.quick button{background:var(--card);border:0;border-radius:14px;color:#fff;padding:12px 4px;font-size:24px}.quick span{display:block;font-size:12px;margin-top:4px}
+.queue{margin-top:12px;padding:14px;border-radius:14px;background:#2a1a00;border:1px solid var(--yel)}.queue.ready{background:#062b12;border-color:#22c55e}.queue b{font-size:26px;color:var(--yel)}
+.loc{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.promo{border-left:4px solid var(--yel)}.promo img{width:100%;border-radius:12px;margin-bottom:8px}
+.cups{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.cup{background:var(--card);border-radius:12px;padding:8px 2px;border:2px solid transparent;opacity:.45}.cup.got{opacity:1;border-color:var(--c);box-shadow:0 0 12px var(--c)}
+.cup-i{width:36px;height:36px;border-radius:50%;background:var(--c);margin:0 auto 4px;display:grid;place-items:center;font-weight:800;border:2px solid #fff3}
+.cup small{font-size:11px}
+.coupon{display:flex;background:var(--yel);color:#111;border-radius:14px;margin-bottom:10px;overflow:hidden;cursor:pointer}
+.coupon .l{background:var(--red);padding:14px;display:grid;place-items:center;font-size:28px;border-right:3px dashed var(--yel)}
+.coupon .r{padding:10px 12px;flex:1}.coupon .r b{display:block}.coupon small{font-size:12px}
+.reward{display:flex;gap:12px;align-items:center}.reward img,.reward .ph{width:60px;height:60px;border-radius:12px;object-fit:cover;background:#333;display:grid;place-items:center;font-size:28px;flex-shrink:0}
+.reward .info{flex:1}.pts{color:var(--yel);font-weight:600}
+.dots{display:flex;gap:5px;margin:10px 0}.dots span{flex:1;height:38px;border-radius:10px;background:#333;display:grid;place-items:center;font-size:12px}.dots span.on{background:var(--yel);color:#111;font-weight:700}
+.wheel-wrap{position:relative;width:280px;height:280px;margin:18px auto}
+#wheel{width:100%;height:100%;border-radius:50%;border:6px solid var(--yel);position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99);box-shadow:0 0 30px #ffc21a55}
+.wl{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}
+.wl span{position:absolute;top:18px;left:-40px;width:80px;text-align:center;font-size:12px;font-weight:600;text-shadow:0 1px 3px #000}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid #fff;z-index:2;filter:drop-shadow(0 2px 2px #000)}
+.hub{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:#111;border:4px solid var(--yel);display:grid;place-items:center;font-size:26px;z-index:2}
+label{display:block;margin:10px 0 4px;font-size:14px;color:var(--mut)}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px}
+.list .it{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #2a2a2a;font-size:14px}
+.plus{color:#22c55e}.minus{color:#f87171}
+nav.tabbar{position:fixed;bottom:0;left:0;right:0;background:#000;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--red);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabbar button{background:none;border:0;color:#888;padding:8px 0;font-size:20px}nav.tabbar button span{display:block;font-size:11px}nav.tabbar button.on{color:var(--yel)}
+#modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;z-index:50;padding:20px}
+#modal .box{background:#fff;color:#111;border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center;max-height:90vh;overflow:auto}
+#modal .muted{color:#666}
+.qr{display:flex;justify-content:center;margin:12px 0}#bc{width:100%;height:70px}.code{font-size:20px;font-weight:700;letter-spacing:2px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--yel);padding:10px 18px;border-radius:30px;z-index:60;display:none;max-width:90%;text-align:center}
+#loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;font-size:18px}
+.friend{background:#06C755;border-radius:14px;padding:12px;margin:0 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="loading"><div><div style="font-size:64px">🐔</div>กำลังโหลด...</div></div>
+<div id="app" hidden>
+  <header><div class="logo">โก๋แจ็ค<b>ไก่ทอด</b></div><div style="margin-left:auto" class="pts" id="hdrPts"></div></header>
+  <div id="friendBox"></div>
+  <section class="page on" id="p-home"></section>
+  <section class="page" id="p-coupons"></section>
+  <section class="page" id="p-rewards"></section>
+  <section class="page" id="p-games"></section>
+  <section class="page" id="p-me"></section>
+  <nav class="tabbar">
+    <button data-p="home" class="on" onclick="go('home')">🏠<span>หน้าแรก</span></button>
+    <button data-p="coupons" onclick="go('coupons')">🎟️<span>คูปอง</span></button>
+    <button data-p="rewards" onclick="go('rewards')">🎁<span>แลกของ</span></button>
+    <button data-p="games" onclick="go('games')">🎡<span>กิจกรรม</span></button>
+    <button data-p="me" onclick="go('me')">👤<span>ฉัน</span></button>
+  </nav>
+</div>
+<div id="modal" hidden onclick="if(event.target===this)closeModal()"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+const CONFIG = {
+  LIFF_ID: 'YOUR_LIFF_ID',                                   // ← ใส่ LIFF ID
+  API_URL: 'https://script.google.com/macros/s/XXXXXXXX/exec' // ← ใส่ URL Web App
+};
+const $ = s => document.querySelector(s), $ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('th-TH');
+const dstr = d => d.toLocaleDateString('sv-SE');
+const today = () => dstr(new Date()), yesterday = () => dstr(new Date(Date.now() - 864e5));
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
+let S = null, idToken = '', wheelRot = 0, spinning = false;
+
+async function api(action, p = {}) {
+  const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, idToken, ...p }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error === 'TOKEN_INVALID' ? 'เซสชันหมดอายุ กรุณาปิดแล้วเปิดแอปใหม่' : j.error);
+  return j.data;
+}
+function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 2800); }
+function openModal(h) { $('#mbox').innerHTML = h; $('#modal').hidden = false; }
+function closeModal() { $('#modal').hidden = true; }
+async function act(fn) { try { await fn(); } catch (e) { toast(e.message); } }
+function go(p) {
+  $('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+  $('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  window.scrollTo(0, 0);
+}
+
+async function boot() {
+  try {
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('ref')) localStorage.setItem('kj_ref', qs.get('ref'));
+    await liff.init({ liffId: CONFIG.LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    idToken = liff.getIDToken();
+    const q2 = new URLSearchParams(location.search);
+    S = await api('m.login', { ref: q2.get('ref') || localStorage.getItem('kj_ref') || '' });
+    localStorage.removeItem('kj_ref');
+    $('#loading').hidden = true; $('#app').hidden = false;
+    renderAll(); checkFriend();
+    if (q2.get('page')) go(q2.get('page'));
+    setInterval(() => { if (document.visibilityState === 'visible' && !spinning && S.orders.some(o => o.status !== 'done')) refresh(true); }, 20000);
+  } catch (e) {
+    $('#loading').innerHTML = `<div><div style="font-size:48px">😢</div><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">ลองใหม่</button></div>`;
+  }
+}
+async function refresh(silent) { try { S = await api('m.home'); if (!spinning) renderAll(); } catch (e) { if (!silent) toast(e.message); } }
+function renderAll() { $('#hdrPts').textContent = fmt(S.member.points) + ' แต้ม'; renderHome(); renderCoupons(); renderRewards(); renderGames(); renderMe(); }
+
+async function checkFriend() {
+  try {
+    const f = await liff.getFriendship();
+    if (!f.friendFlag && S.shop.lineOaId) $('#friendBox').innerHTML = `<div class="friend"><span>เพิ่มเพื่อนเพื่อรับแจ้งเตือนคิว & โปรโมชั่น</span><a class="btn sm blk" href="https://line.me/R/ti/p/${encodeURIComponent(S.shop.lineOaId)}">เพิ่มเพื่อน</a></div>`;
+  } catch (e) {}
+}
+
+/* ---------- QR / Barcode ---------- */
+function showCode(title, code, sub) {
+  openModal(`<h3>${esc(title)}</h3><div id="qr" class="qr"></div><svg id="bc"></svg><div class="code">${esc(code)}</div><p class="muted">${esc(sub || '')}</p><button class="btn full" onclick="closeModal()">ปิด</button>`);
+  new QRCode($('#qr'), { text: code, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+  JsBarcode('#bc', code, { format: 'CODE128', height: 60, displayValue: false, margin: 0 });
+}
+const showMember = () => showCode('บัตรสมาชิก ' + S.member.displayName, S.member.memberId, 'ยื่นให้พนักงานสแกนเพื่อสะสมแต้ม');
+const showCoupon = i => { const c = S.coupons[i]; showCode(c.name, c.code, 'ให้พนักงานสแกนตอนชำระเงิน • หมดอายุ ' + (c.expireAt || '-')); };
+const showRd = i => { const d = S.redemptions[i]; showCode(d.rewardName, d.redeemId, 'แสดงที่รถโก๋แจ็คเพื่อรับของรางวัล'); };
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  const m = S.member;
+  const pct = m.next ? Math.min(100, (m.totalSpent - m.curMin) / (m.next.min - m.curMin) * 100) : 100;
+  $('#p-home').innerHTML = `
+  <div class="mcard tier-${esc(m.tier)}">
+    <div class="mc-top">${m.pictureUrl ? `<img src="${esc(m.pictureUrl)}">` : ''}<div><div><b>${esc(m.displayName)}</b></div><div class="mc-id">${esc(m.memberId)}</div></div><span class="badge">👑 ${esc(m.tier)}</span></div>
+    <div class="mc-pts"><b>${fmt(m.points)}</b> แต้ม</div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <small>${m.next ? `ซื้ออีก ฿${fmt(m.next.remain)} เลื่อนเป็น ${esc(m.next.name)}` : 'คุณคือ THE KING OF CHICKEN แล้ว! 👑'}</small>
+    <small>ทุก ${S.shop.pointRate} บาท = 1 แต้ม • ระดับนี้รับแต้ม x${m.mult}</small>
+    <button class="btn yel full" onclick="showMember()">📱 แสดง QR สะสมแต้ม</button>
+  </div>
+  ${S.orders.filter(o => o.status !== 'done').map(o => `<div class="queue ${o.status}">คิวที่ <b>${o.queueNo}</b> — ${o.status === 'ready' ? '✅ พร้อมรับแล้ว! เชิญที่รถเลย' : '🔥 กำลังทอดให้ร้อนๆ...'}</div>`).join('')}
+  <div class="quick">
+    <button onclick="go('games')">📅<span>เช็คอิน</span></button>
+    <button onclick="go('games')">🎡<span>หมุนวงล้อ</span></button>
+    <button onclick="go('coupons')">🎟️<span>คูปอง (${S.coupons.length})</span></button>
+    <button onclick="go('rewards')">🎁<span>แลกของ</span></button>
+  </div>
+  <h3>📍 รถโก๋แจ็คจอดที่ไหน?</h3>
+  ${S.locations.length ? S.locations.slice(0, 3).map(l => `<div class="card loc"><div><b>${l.date === today() ? '🔴 วันนี้' : fmtDate(l.date)}</b> ${esc(l.place)}<br><small class="muted">⏰ ${esc(l.openTime)} - ${esc(l.closeTime)} ${esc(l.note || '')}</small></div>${l.mapUrl ? `<a class="btn sm" href="${esc(l.mapUrl)}" target="_blank">นำทาง</a>` : ''}</div>`).join('') : '<div class="card muted">รอประกาศจุดจอดเร็วๆ นี้</div>'}
+  ${S.promos.length ? '<h3>🔥 โปรโมชั่น</h3>' + S.promos.map(p => `<div class="card promo">${p.image ? `<img src="${esc(p.image)}">` : ''}<b>${esc(p.title)}</b><br><small class="muted">${esc(p.detail || '')}${p.endDate ? ' • ถึง ' + fmtDate(p.endDate) : ''}</small></div>`).join('') : ''}
+  <h3>🥤 แก้วสะสม ${S.cups.length} ลาย (${m.cups.length}/${S.cups.length})</h3>
+  <div class="cups">${S.cups.map(c => { const g = m.cups.includes(c.cupId); return `<div class="cup ${g ? 'got' : ''}" style="--c:${esc(c.color)}"><div class="cup-i">${g ? '✔' : '?'}</div><small>${esc(c.name)}</small></div>`; }).join('')}</div>
+  <p class="muted center" style="margin-top:8px;font-size:13px">สะสมครบทุกลาย รับคูปองพิเศษ! เป็นเจ้าของความเท่ไม่ซ้ำใคร</p>`;
+}
+
+/* ---------- COUPONS ---------- */
+function renderCoupons() {
+  $('#p-coupons').innerHTML = `<h2>🎟️ คูปองของฉัน</h2>
+  ${S.coupons.map((c, i) => `<div class="coupon" onclick="showCoupon(${i})"><div class="l">🍗</div><div class="r"><b>${esc(c.name)}</b><small>${esc(c.description || '')}</small><br><small>หมดอายุ: ${c.expireAt ? fmtDate(c.expireAt) : 'ไม่มีกำหนด'} • แตะเพื่อใช้</small></div></div>`).join('') || '<div class="card muted center">ยังไม่มีคูปอง ลองแลกด้านล่าง หรือหมุนวงล้อดูสิ!</div>'}
+  <h3>✨ คูปองที่รับได้</h3>
+  ${S.claimable.map((c, i) => `<div class="card reward"><div class="ph">🎟️</div><div class="info"><b>${esc(c.name)}</b><br><small class="muted">${esc(c.description || '')}</small><div class="pts">${c.pointsCost ? c.pointsCost + ' แต้ม' : 'ฟรี!'}</div></div><button class="btn sm" ${S.member.points < c.pointsCost ? 'disabled' : ''} onclick="claim(${i})">${c.pointsCost ? 'แลก' : 'รับ'}</button></div>`).join('') || '<p class="muted">ยังไม่มีคูปองใหม่</p>'}`;
+}
+function claim(i) {
+  const c = S.claimable[i];
+  if (c.pointsCost && !confirm(`ใช้ ${c.pointsCost} แต้ม แลก "${c.name}" ?`)) return;
+  act(async () => { await api('m.claim', { couponId: c.couponId }); toast('🎉 ได้รับคูปองแล้ว!'); await refresh(); go('coupons'); });
+}
+
+/* ---------- REWARDS ---------- */
+function renderRewards() {
+  const m = S.member;
+  $('#p-rewards').innerHTML = `<h2>🎁 แลกของรางวัล</h2>
+  <div class="card center">แต้มของคุณ<div class="pts" style="font-size:38px">${fmt(m.points)}</div></div>
+  ${S.redemptions.length ? '<h3>⏳ รอรับที่รถ (แตะเพื่อแสดง QR)</h3>' + S.redemptions.map((d, i) => `<div class="card reward" onclick="showRd(${i})"><div class="ph">🎁</div><div class="info"><b>${esc(d.rewardName)}</b><br><small class="muted">${esc(d.redeemId)}</small></div><span class="btn sm yel">QR</span></div>`).join('') : ''}
+  <h3>ของรางวัลทั้งหมด</h3>
+  ${S.rewards.map((r, i) => `<div class="card reward">${r.image ? `<img src="${esc(r.image)}">` : '<div class="ph">🍗</div>'}<div class="info"><b>${esc(r.name)}</b><br><small class="muted">${esc(r.description || '')}</small><div class="pts">${fmt(r.pointsCost)} แต้ม</div>${r.stock !== '' ? `<small class="muted">เหลือ ${r.stock}</small>` : ''}</div><button class="btn sm" ${m.points < r.pointsCost || (r.stock !== '' && Number(r.stock) <= 0) ? 'disabled' : ''} onclick="redeem(${i})">แลก</button></div>`).join('') || '<p class="muted">ยังไม่มีของรางวัล</p>'}`;
+}
+function redeem(i) {
+  const r = S.rewards[i];
+  if (!confirm(`ใช้ ${r.pointsCost} แต้ม แลก "${r.name}" ?`)) return;
+  act(async () => {
+    const res = await api('m.redeem', { rewardId: r.rewardId });
+    await refresh();
+    if (res.redemption) showCode(res.redemption.rewardName, res.redemption.redeemId, 'แสดง QR นี้ที่รถโก๋แจ็คเพื่อรับของ');
+    else toast('🎉 ได้รับคูปองแล้ว ดูที่หน้าคูปอง');
+  });
+}
+
+/* ---------- GAMES ---------- */
+function renderGames() {
+  const m = S.member, done = S.checkedInToday, cont = done || m.lastCheckin === yesterday();
+  const filled = done ? ((m.streak - 1) % 7) + 1 : (cont ? m.streak % 7 : 0);
+  const left = S.spin.limit ? Math.max(0, S.spin.limit - S.spin.usedToday) : '∞';
+  $('#p-games').innerHTML = `<h2>🎡 กิจกรรม</h2>
+  <div class="card"><b>📅 เช็คอินรายวัน</b> <span class="muted">ต่อเนื่อง ${cont ? m.streak : 0} วัน</span>
+    <div class="dots">${[1,2,3,4,5,6,7].map(d => `<span class="${d <= filled ? 'on' : ''}">${d === 7 ? '🎁' : 'วัน ' + d}</span>`).join('')}</div>
+    <button class="btn full" ${done ? 'disabled' : ''} onclick="checkin()">${done ? 'เช็คอินแล้ววันนี้ ✔' : 'เช็คอินรับแต้ม'}</button>
+  </div>
+  <div class="card center"><b>🎡 วงล้อโก๋แจ็ค</b>
+    <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" style="transform:rotate(${wheelRot}deg)"></div><div class="hub">🐔</div></div>
+    <button class="btn yel full" id="spinBtn" ${spinning || left === 0 || m.points < S.spin.cost || !S.spin.prizes.length ? 'disabled' : ''} onclick="spin()">หมุนเลย! (ใช้ ${S.spin.cost} แต้ม)</button>
+    <p class="muted" style="margin-top:6px">วันนี้หมุนได้อีก ${left} ครั้ง</p>
+  </div>`;
+  drawWheel();
+}
+function drawWheel() {
+  const ps = S.spin.prizes, n = ps.length; if (!n) return; const a = 360 / n, w = $('#wheel');
+  w.style.background = `conic-gradient(${ps.map((p, i) => `${p.color || '#E11D2A'} ${i * a}deg ${(i + 1) * a}deg`).join(',')})`;
+  w.innerHTML = ps.map((p, i) => `<div class="wl" style="transform:rotate(${i * a + a / 2}deg)"><span>${esc(p.label)}</span></div>`).join('');
+}
+function checkin() {
+  act(async () => {
+    const r = await api('m.checkin');
+    openModal(`<div style="font-size:56px">📅</div><h3>เช็คอินสำเร็จ!</h3><p>รับ +${r.points} แต้ม ${r.bonus ? '(รวมโบนัส 7 วัน 🎁)' : ''}</p><p class="muted">ต่อเนื่อง ${r.streak} วัน</p><button class="btn full" onclick="closeModal()">เยี่ยม!</button>`);
+    await refresh();
+  });
+}
+async function spin() {
+  if (spinning) return; spinning = true; $('#spinBtn').disabled = true;
+  try {
+    const r = await api('m.spin');
+    const n = S.spin.prizes.length, a = 360 / n, target = (360 - (r.index * a + a / 2)) % 360;
+    wheelRot += 360 * 6 + ((target - (wheelRot % 360)) + 360) % 360;
+    $('#wheel').style.transform = `rotate(${wheelRot}deg)`;
+    setTimeout(async () => {
+      spinning = false;
+      const lose = r.prize.type === 'none';
+      openModal(`<div style="font-size:60px">${lose ? '😅' : '🎉'}</div><h3>${lose ? 'เสียดายจัง!' : 'ยินดีด้วย!'}</h3><p><b>${esc(r.prize.label)}</b></p>${r.coupon ? '<p class="muted">คูปองถูกเพิ่มในหน้า "คูปอง" แล้ว</p>' : ''}<button class="btn full" onclick="closeModal()">ตกลง</button>`);
+      await refresh();
+    }, 4300);
+  } catch (e) { spinning = false; toast(e.message); renderGames(); }
+}
+
+/* ---------- ME ---------- */
+function renderMe() {
+  const m = S.member, incomplete = !(m.phone && m.birthday);
+  $('#p-me').innerHTML = `<h2>👤 ข้อมูลของฉัน</h2>
+  <div class="card">
+    <label>เบอร์โทรศัพท์</label><input id="ph" type="tel" inputmode="numeric" value="${esc(m.phone)}" placeholder="08xxxxxxxx">
+    <label>วันเกิด (รับคูปองวันเกิด 🎂)</label><input id="bd" type="date" value="${esc(m.birthday)}" ${m.birthday ? 'disabled' : ''}>
+    <button class="btn full" onclick="saveProfile()">บันทึก${incomplete && S.shop.profilePoints ? ` (กรอกครบรับ +${S.shop.profilePoints} แต้ม)` : ''}</button>
+  </div>
+  <div class="card center"><b>🤝 ชวนเพื่อนรับแต้ม</b><p class="muted">เพื่อนสมัครผ่านลิงก์ของคุณ รับคนละ +${S.shop.referralPoints} แต้ม</p>
+    <div class="code" style="color:var(--yel);margin:8px 0">${esc(m.referralCode)}</div><button class="btn yel full" onclick="shareRef()">แชร์ให้เพื่อน</button></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>📜 ประวัติแต้ม</b><button class="btn sm blk" onclick="loadHistory()">ดูประวัติ</button></div><div id="hist" class="list"></div></div>
+  <p class="muted center" style="font-size:13px">สมาชิกตั้งแต่ ${esc(String(m.createdAt).slice(0, 10))} • ยอดซื้อสะสม ฿${fmt(m.totalSpent)}</p>`;
+}
+function saveProfile() {
+  act(async () => { S = await api('m.profile', { phone: $('#ph').value, birthday: $('#bd').value }); renderAll(); toast('บันทึกแล้ว ✔'); });
+}
+async function shareRef() {
+  const url = (S.shop.liffUrl || location.origin) + '?ref=' + S.member.referralCode;
+  const text = `🐔 มาเป็นสมาชิก โก๋แจ็คไก่ทอด กัน!\nสมัครผ่านลิงก์นี้รับแต้มฟรี กรอบ อร่อย เต็มคำ!\n${url}`;
+  try {
+    if (liff.isApiAvailable('shareTargetPicker')) await liff.shareTargetPicker([{ type: 'text', text }]);
+    else { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); }
+  } catch (e) { toast('แชร์ไม่สำเร็จ'); }
+}
+function loadHistory() {
+  act(async () => {
+    const h = await api('m.history');
+    $('#hist').innerHTML = h.points.map(p => `<div class="it"><div>${esc(p.reason)}<br><small class="muted">${esc(p.createdAt)}</small></div><b class="${p.change > 0 ? 'plus' : 'minus'}">${p.change > 0 ? '+' : ''}${p.change}</b></div>`).join('') || '<p class="muted">ยังไม่มีประวัติ</p>';
+  });
+}
+boot();
+</script>
+</body>
+</html>
