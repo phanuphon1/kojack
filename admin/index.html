@@ -245,8 +245,8 @@ async function start() {
 }
 function renderShiftBadge() { QS('#shiftBadge').innerHTML = B.shift ? `<span style="color:#4ade80">● กะเปิด (${esc(B.shift.staff)})</span>` : `<span style="color:#f87171">● ยังไม่เปิดกะ</span>`; }
 function tab(t) {
-  QS('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  QS('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
+  QSA('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  QSA('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
   clearInterval(qTimer);
   if (t === 'pos') setTimeout(() => QS('#scan').focus(), 50);
   if (t === 'queue') { loadQueue(); qTimer = setInterval(loadQueue, 15000); }
@@ -366,7 +366,7 @@ function openPay() {
   setPay('cash');
 }
 function setPay(m) {
-  payM = m; QS('.seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  payM = m; QSA('.seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   const t = Q.total, el = QS('#payBody');
   if (m === 'cash') {
     const qs = [...new Set([t, Math.ceil(t / 20) * 20, Math.ceil(t / 50) * 50, Math.ceil(t / 100) * 100, 500, 1000].filter(v => v >= t))].sort((a, b) => a - b);

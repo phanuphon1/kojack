@@ -110,8 +110,8 @@ function openModal(h) { QS('#mbox').innerHTML = h; QS('#modal').hidden = false; 
 function closeModal() { QS('#modal').hidden = true; }
 async function act(fn) { try { await fn(); } catch (e) { toast(e.message); } }
 function go(p) {
-  QS('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
-  QS('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  QSA('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+  QSA('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   window.scrollTo(0, 0);
 }
 
