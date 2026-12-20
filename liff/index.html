@@ -91,7 +91,7 @@ const CONFIG = {
   LIFF_ID: '2013282149-jSYclagq',
   API_URL: 'https://script.google.com/macros/s/AKfycbzgkcIi_nGNFuTCDgqmkzVG2f3syXTWMVFs5c3DqrGRNtQ7aoeOwxGy3Q1pNu8T55Ab/exec'
 };
-const $ = s => document.querySelector(s), $ = s => [...document.querySelectorAll(s)];
+const QS = s => document.querySelector(s), QSA = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n || 0).toLocaleString('th-TH');
 const dstr = d => d.toLocaleDateString('sv-SE');
@@ -105,13 +105,13 @@ async function api(action, p = {}) {
   if (!j.ok) throw new Error(j.error === 'TOKEN_INVALID' ? 'เซสชันหมดอายุ กรุณาปิดแล้วเปิดแอปใหม่' : j.error);
   return j.data;
 }
-function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 2800); }
-function openModal(h) { $('#mbox').innerHTML = h; $('#modal').hidden = false; }
-function closeModal() { $('#modal').hidden = true; }
+function toast(m) { const t = QS('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 2800); }
+function openModal(h) { QS('#mbox').innerHTML = h; QS('#modal').hidden = false; }
+function closeModal() { QS('#modal').hidden = true; }
 async function act(fn) { try { await fn(); } catch (e) { toast(e.message); } }
 function go(p) {
-  $('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
-  $('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  QS('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+  QS('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
   window.scrollTo(0, 0);
 }
 
@@ -125,28 +125,28 @@ async function boot() {
     const q2 = new URLSearchParams(location.search);
     S = await api('m.login', { ref: q2.get('ref') || localStorage.getItem('kj_ref') || '' });
     localStorage.removeItem('kj_ref');
-    $('#loading').hidden = true; $('#app').hidden = false;
+    QS('#loading').hidden = true; QS('#app').hidden = false;
     renderAll(); checkFriend();
     if (q2.get('page')) go(q2.get('page'));
     setInterval(() => { if (document.visibilityState === 'visible' && !spinning && S.orders.some(o => o.status !== 'done')) refresh(true); }, 20000);
   } catch (e) {
-    $('#loading').innerHTML = `<div><div style="font-size:48px">😢</div><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">ลองใหม่</button></div>`;
+    QS('#loading').innerHTML = `<div><div style="font-size:48px">😢</div><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">ลองใหม่</button></div>`;
   }
 }
 async function refresh(silent) { try { S = await api('m.home'); if (!spinning) renderAll(); } catch (e) { if (!silent) toast(e.message); } }
-function renderAll() { $('#hdrPts').textContent = fmt(S.member.points) + ' แต้ม'; renderHome(); renderCoupons(); renderRewards(); renderGames(); renderMe(); }
+function renderAll() { QS('#hdrPts').textContent = fmt(S.member.points) + ' แต้ม'; renderHome(); renderCoupons(); renderRewards(); renderGames(); renderMe(); }
 
 async function checkFriend() {
   try {
     const f = await liff.getFriendship();
-    if (!f.friendFlag && S.shop.lineOaId) $('#friendBox').innerHTML = `<div class="friend"><span>เพิ่มเพื่อนเพื่อรับแจ้งเตือนคิว & โปรโมชั่น</span><a class="btn sm blk" href="https://line.me/R/ti/p/${encodeURIComponent(S.shop.lineOaId)}">เพิ่มเพื่อน</a></div>`;
+    if (!f.friendFlag && S.shop.lineOaId) QS('#friendBox').innerHTML = `<div class="friend"><span>เพิ่มเพื่อนเพื่อรับแจ้งเตือนคิว & โปรโมชั่น</span><a class="btn sm blk" href="https://line.me/R/ti/p/${encodeURIComponent(S.shop.lineOaId)}">เพิ่มเพื่อน</a></div>`;
   } catch (e) {}
 }
 
 /* ---------- QR / Barcode ---------- */
 function showCode(title, code, sub) {
   openModal(`<h3>${esc(title)}</h3><div id="qr" class="qr"></div><svg id="bc"></svg><div class="code">${esc(code)}</div><p class="muted">${esc(sub || '')}</p><button class="btn full" onclick="closeModal()">ปิด</button>`);
-  new QRCode($('#qr'), { text: code, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+  new QRCode(QS('#qr'), { text: code, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
   JsBarcode('#bc', code, { format: 'CODE128', height: 60, displayValue: false, margin: 0 });
 }
 const showMember = () => showCode('บัตรสมาชิก ' + S.member.displayName, S.member.memberId, 'ยื่นให้พนักงานสแกนเพื่อสะสมแต้ม');
@@ -157,7 +157,7 @@ const showRd = i => { const d = S.redemptions[i]; showCode(d.rewardName, d.redee
 function renderHome() {
   const m = S.member;
   const pct = m.next ? Math.min(100, (m.totalSpent - m.curMin) / (m.next.min - m.curMin) * 100) : 100;
-  $('#p-home').innerHTML = `
+  QS('#p-home').innerHTML = `
   <div class="mcard tier-${esc(m.tier)}">
     <div class="mc-top">${m.pictureUrl ? `<img src="${esc(m.pictureUrl)}">` : ''}<div><div><b>${esc(m.displayName)}</b></div><div class="mc-id">${esc(m.memberId)}</div></div><span class="badge">👑 ${esc(m.tier)}</span></div>
     <div class="mc-pts"><b>${fmt(m.points)}</b> แต้ม</div>
@@ -183,7 +183,7 @@ function renderHome() {
 
 /* ---------- COUPONS ---------- */
 function renderCoupons() {
-  $('#p-coupons').innerHTML = `<h2>🎟️ คูปองของฉัน</h2>
+  QS('#p-coupons').innerHTML = `<h2>🎟️ คูปองของฉัน</h2>
   ${S.coupons.map((c, i) => `<div class="coupon" onclick="showCoupon(${i})"><div class="l">🍗</div><div class="r"><b>${esc(c.name)}</b><small>${esc(c.description || '')}</small><br><small>หมดอายุ: ${c.expireAt ? fmtDate(c.expireAt) : 'ไม่มีกำหนด'} • แตะเพื่อใช้</small></div></div>`).join('') || '<div class="card muted center">ยังไม่มีคูปอง ลองแลกด้านล่าง หรือหมุนวงล้อดูสิ!</div>'}
   <h3>✨ คูปองที่รับได้</h3>
   ${S.claimable.map((c, i) => `<div class="card reward"><div class="ph">🎟️</div><div class="info"><b>${esc(c.name)}</b><br><small class="muted">${esc(c.description || '')}</small><div class="pts">${c.pointsCost ? c.pointsCost + ' แต้ม' : 'ฟรี!'}</div></div><button class="btn sm" ${S.member.points < c.pointsCost ? 'disabled' : ''} onclick="claim(${i})">${c.pointsCost ? 'แลก' : 'รับ'}</button></div>`).join('') || '<p class="muted">ยังไม่มีคูปองใหม่</p>'}`;
@@ -197,7 +197,7 @@ function claim(i) {
 /* ---------- REWARDS ---------- */
 function renderRewards() {
   const m = S.member;
-  $('#p-rewards').innerHTML = `<h2>🎁 แลกของรางวัล</h2>
+  QS('#p-rewards').innerHTML = `<h2>🎁 แลกของรางวัล</h2>
   <div class="card center">แต้มของคุณ<div class="pts" style="font-size:38px">${fmt(m.points)}</div></div>
   ${S.redemptions.length ? '<h3>⏳ รอรับที่รถ (แตะเพื่อแสดง QR)</h3>' + S.redemptions.map((d, i) => `<div class="card reward" onclick="showRd(${i})"><div class="ph">🎁</div><div class="info"><b>${esc(d.rewardName)}</b><br><small class="muted">${esc(d.redeemId)}</small></div><span class="btn sm yel">QR</span></div>`).join('') : ''}
   <h3>ของรางวัลทั้งหมด</h3>
@@ -219,7 +219,7 @@ function renderGames() {
   const m = S.member, done = S.checkedInToday, cont = done || m.lastCheckin === yesterday();
   const filled = done ? ((m.streak - 1) % 7) + 1 : (cont ? m.streak % 7 : 0);
   const left = S.spin.limit ? Math.max(0, S.spin.limit - S.spin.usedToday) : '∞';
-  $('#p-games').innerHTML = `<h2>🎡 กิจกรรม</h2>
+  QS('#p-games').innerHTML = `<h2>🎡 กิจกรรม</h2>
   <div class="card"><b>📅 เช็คอินรายวัน</b> <span class="muted">ต่อเนื่อง ${cont ? m.streak : 0} วัน</span>
     <div class="dots">${[1,2,3,4,5,6,7].map(d => `<span class="${d <= filled ? 'on' : ''}">${d === 7 ? '🎁' : 'วัน ' + d}</span>`).join('')}</div>
     <button class="btn full" ${done ? 'disabled' : ''} onclick="checkin()">${done ? 'เช็คอินแล้ววันนี้ ✔' : 'เช็คอินรับแต้ม'}</button>
@@ -232,7 +232,7 @@ function renderGames() {
   drawWheel();
 }
 function drawWheel() {
-  const ps = S.spin.prizes, n = ps.length; if (!n) return; const a = 360 / n, w = $('#wheel');
+  const ps = S.spin.prizes, n = ps.length; if (!n) return; const a = 360 / n, w = QS('#wheel');
   w.style.background = `conic-gradient(${ps.map((p, i) => `${p.color || '#E11D2A'} ${i * a}deg ${(i + 1) * a}deg`).join(',')})`;
   w.innerHTML = ps.map((p, i) => `<div class="wl" style="transform:rotate(${i * a + a / 2}deg)"><span>${esc(p.label)}</span></div>`).join('');
 }
@@ -244,12 +244,12 @@ function checkin() {
   });
 }
 async function spin() {
-  if (spinning) return; spinning = true; $('#spinBtn').disabled = true;
+  if (spinning) return; spinning = true; QS('#spinBtn').disabled = true;
   try {
     const r = await api('m.spin');
     const n = S.spin.prizes.length, a = 360 / n, target = (360 - (r.index * a + a / 2)) % 360;
     wheelRot += 360 * 6 + ((target - (wheelRot % 360)) + 360) % 360;
-    $('#wheel').style.transform = `rotate(${wheelRot}deg)`;
+    QS('#wheel').style.transform = `rotate(${wheelRot}deg)`;
     setTimeout(async () => {
       spinning = false;
       const lose = r.prize.type === 'none';
@@ -262,7 +262,7 @@ async function spin() {
 /* ---------- ME ---------- */
 function renderMe() {
   const m = S.member, incomplete = !(m.phone && m.birthday);
-  $('#p-me').innerHTML = `<h2>👤 ข้อมูลของฉัน</h2>
+  QS('#p-me').innerHTML = `<h2>👤 ข้อมูลของฉัน</h2>
   <div class="card">
     <label>เบอร์โทรศัพท์</label><input id="ph" type="tel" inputmode="numeric" value="${esc(m.phone)}" placeholder="08xxxxxxxx">
     <label>วันเกิด (รับคูปองวันเกิด 🎂)</label><input id="bd" type="date" value="${esc(m.birthday)}" ${m.birthday ? 'disabled' : ''}>
@@ -274,7 +274,7 @@ function renderMe() {
   <p class="muted center" style="font-size:13px">สมาชิกตั้งแต่ ${esc(String(m.createdAt).slice(0, 10))} • ยอดซื้อสะสม ฿${fmt(m.totalSpent)}</p>`;
 }
 function saveProfile() {
-  act(async () => { S = await api('m.profile', { phone: $('#ph').value, birthday: $('#bd').value }); renderAll(); toast('บันทึกแล้ว ✔'); });
+  act(async () => { S = await api('m.profile', { phone: QS('#ph').value, birthday: QS('#bd').value }); renderAll(); toast('บันทึกแล้ว ✔'); });
 }
 async function shareRef() {
   const url = (S.shop.liffUrl || location.origin) + '?ref=' + S.member.referralCode;
@@ -287,7 +287,7 @@ async function shareRef() {
 function loadHistory() {
   act(async () => {
     const h = await api('m.history');
-    $('#hist').innerHTML = h.points.map(p => `<div class="it"><div>${esc(p.reason)}<br><small class="muted">${esc(p.createdAt)}</small></div><b class="${p.change > 0 ? 'plus' : 'minus'}">${p.change > 0 ? '+' : ''}${p.change}</b></div>`).join('') || '<p class="muted">ยังไม่มีประวัติ</p>';
+    QS('#hist').innerHTML = h.points.map(p => `<div class="it"><div>${esc(p.reason)}<br><small class="muted">${esc(p.createdAt)}</small></div><b class="${p.change > 0 ? 'plus' : 'minus'}">${p.change > 0 ? '+' : ''}${p.change}</b></div>`).join('') || '<p class="muted">ยังไม่มีประวัติ</p>';
   });
 }
 boot();
