@@ -183,7 +183,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;borde
 <script>
 const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbzgkcIi_nGNFuTCDgqmkzVG2f3syXTWMVFs5c3DqrGRNtQ7aoeOwxGy3Q1pNu8T55Ab/exec' };
 
-const $ = s => document.querySelector(s), $ = s => [...document.querySelectorAll(s)];
+const QS = s => document.querySelector(s), QSA = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n || 0).toLocaleString('th-TH');
 const today = () => new Date().toLocaleDateString('sv-SE');
@@ -201,11 +201,11 @@ async function api(action, p = {}) {
   if (!j.ok) { if (j.error === 'SESSION_EXPIRED') logout(); throw new Error(j.error === 'SESSION_EXPIRED' ? 'หมดเวลาเข้าสู่ระบบ กรุณาเข้าใหม่' : j.error); }
   return j.data;
 }
-function toast(m, t) { const e = $('#toast'); e.textContent = m; e.className = t || ''; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 3200); }
-function busy(on) { $('#busy').hidden = !on; }
+function toast(m, t) { const e = QS('#toast'); e.textContent = m; e.className = t || ''; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 3200); }
+function busy(on) { QS('#busy').hidden = !on; }
 async function run(fn) { try { busy(1); return await fn(); } catch (e) { toast(e.message, 'err'); } finally { busy(0); } }
-function modal(h) { $('#mbody').innerHTML = h; $('#modal').hidden = false; }
-function closeModal() { stopCam(); $('#modal').hidden = true; setTimeout(() => { if ($('#t-pos').classList.contains('on')) $('#scan').focus(); }, 50); }
+function modal(h) { QS('#mbody').innerHTML = h; QS('#modal').hidden = false; }
+function closeModal() { stopCam(); QS('#modal').hidden = true; setTimeout(() => { if (QS('#t-pos').classList.contains('on')) QS('#scan').focus(); }, 50); }
 function table(head, rows) {
   return `<div class="tbl"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c ?? ''}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" class="muted center">ไม่มีข้อมูล</td></tr>`}</table></div>`;
 }
@@ -215,10 +215,10 @@ function speak(q) { try { const u = new SpeechSynthesisUtterance(`ขอเช�
 let pin = '';
 function pinKey(k) {
   if (k === 'C') pin = ''; else if (k === 'OK') return doLogin(); else if (pin.length < 6) pin += k;
-  $('#pinDots').textContent = pin ? '●'.repeat(pin.length) : 'กรอก PIN';
+  QS('#pinDots').textContent = pin ? '●'.repeat(pin.length) : 'กรอก PIN';
 }
 document.addEventListener('keydown', e => {
-  if ($('#login').hidden) return;
+  if (QS('#login').hidden) return;
   if (/^\d$/.test(e.key)) pinKey(e.key);
   else if (e.key === 'Enter') doLogin();
   else if (e.key === 'Backspace') { pin = pin.slice(0, -1); pinKey(''); }
@@ -233,22 +233,22 @@ async function doLogin() {
     await start();
   });
 }
-function logout() { TOKEN = ''; sessionStorage.clear(); clearInterval(qTimer); $('#app').hidden = true; $('#login').hidden = false; }
+function logout() { TOKEN = ''; sessionStorage.clear(); clearInterval(qTimer); QS('#app').hidden = true; QS('#login').hidden = false; }
 
 const TABS = [['pos','🧾 ขายหน้าร้าน'],['queue','🔥 คิว/ออเดอร์'],['members','👥 สมาชิก'],['redeem','🎁 แลกรางวัล'],['manage','⚙️ จัดการข้อมูล',1],['mkt','📣 คูปอง/บรอดแคสต์',1],['report','📊 รายงาน',1],['shift','💰 เปิด/ปิดกะ']];
 async function start() {
   B = await api('a.bootstrap');
-  $('#login').hidden = true; $('#app').hidden = false;
-  $('#hdrStaff').textContent = `👤 ${ME.name} (${ME.role === 'admin' ? 'แอดมิน' : 'แคชเชียร์'})`;
-  $('#tabs').innerHTML = TABS.filter(t => !t[2] || ME.role === 'admin').map(t => `<button data-t="${t[0]}" onclick="tab('${t[0]}')">${t[1]}</button>`).join('');
+  QS('#login').hidden = true; QS('#app').hidden = false;
+  QS('#hdrStaff').textContent = `👤 ${ME.name} (${ME.role === 'admin' ? 'แอดมิน' : 'แคชเชียร์'})`;
+  QS('#tabs').innerHTML = TABS.filter(t => !t[2] || ME.role === 'admin').map(t => `<button data-t="${t[0]}" onclick="tab('${t[0]}')">${t[1]}</button>`).join('');
   renderShiftBadge(); renderCats(); renderCart(); tab('pos');
 }
-function renderShiftBadge() { $('#shiftBadge').innerHTML = B.shift ? `<span style="color:#4ade80">● กะเปิด (${esc(B.shift.staff)})</span>` : `<span style="color:#f87171">● ยังไม่เปิดกะ</span>`; }
+function renderShiftBadge() { QS('#shiftBadge').innerHTML = B.shift ? `<span style="color:#4ade80">● กะเปิด (${esc(B.shift.staff)})</span>` : `<span style="color:#f87171">● ยังไม่เปิดกะ</span>`; }
 function tab(t) {
-  $('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  $('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
+  QS('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  QS('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
   clearInterval(qTimer);
-  if (t === 'pos') setTimeout(() => $('#scan').focus(), 50);
+  if (t === 'pos') setTimeout(() => QS('#scan').focus(), 50);
   if (t === 'queue') { loadQueue(); qTimer = setInterval(loadQueue, 15000); }
   if (t === 'members') loadMembers();
   if (t === 'redeem') loadRedeem();
@@ -262,9 +262,9 @@ function tab(t) {
 const prodMap = () => Object.fromEntries(B.products.map(p => [p.productId, p]));
 function renderCats() {
   CATS = ['*', ...new Set(B.products.map(p => p.category))];
-  $('#cats').innerHTML = CATS.map((c, i) => `<button class="${c === CAT ? 'on' : ''}" onclick="CAT=CATS[${i}];renderCats()">${c === '*' ? 'ทั้งหมด' : esc(c)}</button>`).join('');
+  QS('#cats').innerHTML = CATS.map((c, i) => `<button class="${c === CAT ? 'on' : ''}" onclick="CAT=CATS[${i}];renderCats()">${c === '*' ? 'ทั้งหมด' : esc(c)}</button>`).join('');
   const ico = { 'ไก่ทอด': '🍗', 'ชุดคุ้ม': '🍱', 'น้ำอัดลม': '🥤', 'แก้วสะสม': '🏆' }, low = B.settings.LOW_STOCK;
-  $('#grid').innerHTML = B.products.filter(p => CAT === '*' || p.category === CAT).map(p =>
+  QS('#grid').innerHTML = B.products.filter(p => CAT === '*' || p.category === CAT).map(p =>
     `<button class="prod" onclick="addItem('${esc(p.productId)}')">${p.image ? `<img src="${esc(p.image)}">` : `<div class="ico">${ico[p.category] || '🍗'}</div>`}<b>${esc(p.name)}</b><span>฿${fmt(p.price)}</span>${p.stock !== '' ? `<small class="${Number(p.stock) <= low ? 'low' : ''}">คงเหลือ ${p.stock}</small>` : ''}</button>`).join('');
 }
 function addItem(id, n = 1) {
@@ -278,7 +278,7 @@ const payload = () => ({ cart: Object.entries(cart.items).map(([productId, qty])
 function removeMember() { cart.member = null; cart.coupon = ''; renderCart(); requote(); }
 function removeCoupon() { cart.coupon = ''; renderCart(); requote(); }
 function renderWho() {
-  $('#who').innerHTML = (cart.member
+  QS('#who').innerHTML = (cart.member
     ? `<div class="chip mem"><span>👤 ${esc(cart.member.displayName)} (${esc(cart.member.memberId)}) • ${esc(cart.member.tier)} • ${fmt(cart.member.points)} แต้ม</span><a onclick="removeMember()">✕</a></div>`
     : `<div class="chip muted">ยังไม่ระบุสมาชิก — สแกน QR ลูกค้าเพื่อสะสมแต้ม</div>`)
     + (cart.coupon ? `<div class="chip cp"><span>🎟️ คูปอง ${esc(cart.coupon)}</span><a onclick="removeCoupon()">✕</a></div>` : '');
@@ -286,7 +286,7 @@ function renderWho() {
 function renderCart() {
   renderWho();
   const P = prodMap(), ids = Object.keys(cart.items);
-  $('#lines').innerHTML = ids.length ? ids.map(id => { const p = P[id], q = cart.items[id]; return `<div class="line"><div><b>${esc(p.name)}</b><small>฿${fmt(p.price)}</small></div><div class="qty"><button onclick="addItem('${esc(id)}',-1)">−</button><b>${q}</b><button onclick="addItem('${esc(id)}',1)">+</button></div><b style="text-align:right">฿${fmt(p.price * q)}</b></div>`; }).join('')
+  QS('#lines').innerHTML = ids.length ? ids.map(id => { const p = P[id], q = cart.items[id]; return `<div class="line"><div><b>${esc(p.name)}</b><small>฿${fmt(p.price)}</small></div><div class="qty"><button onclick="addItem('${esc(id)}',-1)">−</button><b>${q}</b><button onclick="addItem('${esc(id)}',1)">+</button></div><b style="text-align:right">฿${fmt(p.price * q)}</b></div>`; }).join('')
     : '<p class="muted center" style="margin-top:30px">แตะเมนูเพื่อเพิ่มลงบิล</p>';
   renderTotals();
 }
@@ -314,16 +314,16 @@ function renderTotals() {
     h += `<div class="tr total"><span>สุทธิ</span><span>฿${fmt(Q.total)}</span></div>`;
     if (Q.member) h += `<div class="tr"><span>แต้มที่จะได้รับ${Q.pointMult > 1 ? ` (โปรแต้ม x${Q.pointMult})` : ''}</span><b class="ok">+${fmt(Q.pointsEarned)}</b></div>`;
   } else if (sub) h += `<div class="muted center">กำลังคำนวณโปรโมชั่น...</div>`;
-  $('#totals').innerHTML = h;
-  $('#payBtn').disabled = !Q;
+  QS('#totals').innerHTML = h;
+  QS('#payBtn').disabled = !Q;
 }
 
 /* ---------- สแกน ---------- */
-$('#scan').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; handleScan(v); } });
+QS('#scan').addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; handleScan(v); } });
 document.addEventListener('keydown', e => {
-  if ($('#app').hidden || !$('#modal').hidden || !$('#t-pos').classList.contains('on')) return;
+  if (QS('#app').hidden || !QS('#modal').hidden || !QS('#t-pos').classList.contains('on')) return;
   const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
-  if (e.key.length === 1) $('#scan').focus();
+  if (e.key.length === 1) QS('#scan').focus();
 });
 async function handleScan(code) {
   code = String(code || '').trim(); if (!code) return;
@@ -366,25 +366,25 @@ function openPay() {
   setPay('cash');
 }
 function setPay(m) {
-  payM = m; $('.seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  const t = Q.total, el = $('#payBody');
+  payM = m; QS('.seg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  const t = Q.total, el = QS('#payBody');
   if (m === 'cash') {
     const qs = [...new Set([t, Math.ceil(t / 20) * 20, Math.ceil(t / 50) * 50, Math.ceil(t / 100) * 100, 500, 1000].filter(v => v >= t))].sort((a, b) => a - b);
     el.innerHTML = `<label>รับเงินมา (บาท)</label><input id="cash" type="number" inputmode="numeric" oninput="calcChange()" onkeydown="if(event.key==='Enter')doCheckout()">
       <div class="quickcash">${qs.map(v => `<button onclick="setCash(${v})">${v === t ? 'พอดี ' : ''}฿${fmt(v)}</button>`).join('')}</div>
       <div class="change" id="chg">เงินทอน <b>-</b></div>`;
-    setTimeout(() => $('#cash') && $('#cash').focus(), 50);
+    setTimeout(() => QS('#cash') && QS('#cash').focus(), 50);
   } else if (m === 'promptpay') {
     const id = B.settings.PROMPTPAY_ID;
     if (!id) { el.innerHTML = '<div class="err">ยังไม่ได้ตั้งค่า PROMPTPAY_ID ในชีต Settings</div>'; return; }
     el.innerHTML = `<div class="ppqr" id="ppqr"></div><p class="center">สแกนจ่าย <b class="red">฿${fmt(t)}</b><br><small class="muted">ตรวจสอบยอดเงินเข้าในแอปธนาคารก่อนกดยืนยัน</small></p>`;
-    new QRCode($('#ppqr'), { text: ppPayload(id, t), width: 230, height: 230, correctLevel: QRCode.CorrectLevel.M });
+    new QRCode(QS('#ppqr'), { text: ppPayload(id, t), width: 230, height: 230, correctLevel: QRCode.CorrectLevel.M });
   } else el.innerHTML = '<p class="center muted" style="margin:16px 0">รับชำระด้วยการโอน/บัตร/แอปอื่นๆ<br>ตรวจสอบยอดก่อนกดยืนยัน</p>';
 }
-function setCash(v) { $('#cash').value = v; calcChange(); }
+function setCash(v) { QS('#cash').value = v; calcChange(); }
 function calcChange() {
-  const c = Number($('#cash').value || 0), d = c - Q.total;
-  $('#chg').innerHTML = c ? (d >= 0 ? `เงินทอน <b>฿${fmt(d)}</b>` : `<span class="red">ขาดอีก ฿${fmt(-d)}</span>`) : 'เงินทอน <b>-</b>';
+  const c = Number(QS('#cash').value || 0), d = c - Q.total;
+  QS('#chg').innerHTML = c ? (d >= 0 ? `เงินทอน <b>฿${fmt(d)}</b>` : `<span class="red">ขาดอีก ฿${fmt(-d)}</span>`) : 'เงินทอน <b>-</b>';
 }
 // PromptPay (EMVCo) payload + CRC16
 function ppPayload(id, amount) {
@@ -405,8 +405,8 @@ function crc16(s) {
 async function doCheckout() {
   if (!Q) return;
   let cash = 0;
-  if (payM === 'cash') { cash = Number(($('#cash') || {}).value || 0); if (cash < Q.total) return toast('รับเงินมาไม่พอ', 'err'); }
-  const btn = $('#cfmBtn'); if (btn.disabled) return; btn.disabled = true;
+  if (payM === 'cash') { cash = Number((QS('#cash') || {}).value || 0); if (cash < Q.total) return toast('รับเงินมาไม่พอ', 'err'); }
+  const btn = QS('#cfmBtn'); if (btn.disabled) return; btn.disabled = true;
   const o = await run(() => api('a.checkout', { ...payload(), payMethod: payM, cashReceived: cash }));
   if (!o) { btn.disabled = false; return; }
   o.items.forEach(l => { const p = B.products.find(x => x.productId === l.productId); if (p && p.stock !== '') p.stock = Number(p.stock) - l.qty; });
@@ -420,7 +420,7 @@ function printReceipt(o) {
   if (!o) return;
   const items = Array.isArray(o.items) ? o.items : [];
   const R = (a, b) => `<div class="tr"><span>${a}</span><span>${b}</span></div>`;
-  $('#print').innerHTML = `<div class="rcpt"><h3>${esc(B.settings.SHOP_NAME || 'โก๋แจ็คไก่ทอด')}</h3><div class="center">ใบเสร็จรับเงิน</div><div class="q">คิว ${o.queueNo}</div>
+  QS('#print').innerHTML = `<div class="rcpt"><h3>${esc(B.settings.SHOP_NAME || 'โก๋แจ็คไก่ทอด')}</h3><div class="center">ใบเสร็จรับเงิน</div><div class="q">คิว ${o.queueNo}</div>
     <div>${esc(o.orderId)}<br>${esc(o.createdAt)}<br>พนักงาน: ${esc(o.staff)}</div><hr>
     ${items.map(l => R(esc(l.name) + ' x' + l.qty, fmt(l.amount))).join('')}<hr>
     ${R('รวม', fmt(o.subtotal))}${Number(o.discount) ? R('ส่วนลด', '-' + fmt(o.discount)) : ''}${R('<b>สุทธิ</b>', '<b>' + fmt(o.total) + '</b>')}
@@ -442,7 +442,7 @@ async function loadQueue() {
   const ready = ORDERS.filter(o => o.status === 'ready').reverse();
   const done = ORDERS.filter(o => o.status === 'done' || o.status === 'void').slice(0, 30);
   const col = (t, list, fn) => `<div class="qcol"><h3>${t} (${list.length})</h3>${list.map(o => card(o, fn(o))).join('') || '<p class="muted">-</p>'}</div>`;
-  $('#queueBoard').innerHTML =
+  QS('#queueBoard').innerHTML =
     col('🔥 กำลังทอด', prep, o => `<button class="btn g" onclick="setStatus('${o.orderId}','ready')">✅ พร้อมรับ</button>${common(o)}`) +
     col('📢 พร้อมรับ', ready, o => `<button class="btn y" onclick="speak(${o.queueNo})">🔊 เรียกซ้ำ</button><button class="btn k" onclick="setStatus('${o.orderId}','done')">✔ รับแล้ว</button>${common(o)}`) +
     col('📦 เสร็จแล้ว / ยกเลิก', done, o => common(o));
@@ -459,9 +459,9 @@ async function setStatus(id, st) {
 
 /* ================= MEMBERS ================= */
 async function loadMembers() {
-  const r = await run(() => api('a.members', { q: $('#mq').value })); if (!r) return; MEMS = r;
+  const r = await run(() => api('a.members', { q: QS('#mq').value })); if (!r) return; MEMS = r;
   const admin = ME.role === 'admin';
-  $('#mlist').innerHTML = `<p class="muted">พบ ${r.length} คน (แสดงสูงสุด 200)</p>` + table(
+  QS('#mlist').innerHTML = `<p class="muted">พบ ${r.length} คน (แสดงสูงสุด 200)</p>` + table(
     ['รหัส', 'ชื่อ', 'เบอร์', 'ระดับ', 'แต้ม', 'ยอดซื้อสะสม', 'แก้ว', 'วันเกิด', 'สมัครเมื่อ', 'จัดการ'],
     r.map((m, i) => [esc(m.memberId), esc(m.displayName), esc(m.phone), esc(m.tier), `<b>${fmt(m.points)}</b>`, '฿' + fmt(m.totalSpent), m.cups.length + '/5', esc(m.birthday), esc(String(m.createdAt).slice(0, 10)),
       `<button onclick="useMember(${i})">🧾 ใช้ในบิล</button>${admin ? `<button onclick="adjPts(${i})">± แต้ม</button>` : ''}`]));
@@ -475,15 +475,15 @@ function adjPts(i) {
     <button class="btn big" onclick="doAdj(${i})">บันทึก</button><button style="width:100%" onclick="closeModal()">ยกเลิก</button>`);
 }
 async function doAdj(i) {
-  const n = Number($('#adjN').value || 0); if (!n) return toast('ระบุจำนวนแต้ม', 'err');
-  const r = await run(() => api('a.adjustPoints', { memberId: MEMS[i].memberId, change: n, reason: $('#adjR').value }));
+  const n = Number(QS('#adjN').value || 0); if (!n) return toast('ระบุจำนวนแต้ม', 'err');
+  const r = await run(() => api('a.adjustPoints', { memberId: MEMS[i].memberId, change: n, reason: QS('#adjR').value }));
   if (r) { closeModal(); toast('ปรับแต้มแล้ว คงเหลือ ' + fmt(r.points)); loadMembers(); }
 }
 
 /* ================= REDEEM ================= */
 async function loadRedeem() {
-  const r = await run(() => api('a.redemptions', { status: $('#rst').value })); if (!r) return; REDS = r;
-  $('#rlist').innerHTML = table(['รหัส', 'สมาชิก', 'ของรางวัล', 'แต้ม', 'สถานะ', 'เวลาแลก', 'ส่งมอบเมื่อ', 'ผู้ส่งมอบ', ''],
+  const r = await run(() => api('a.redemptions', { status: QS('#rst').value })); if (!r) return; REDS = r;
+  QS('#rlist').innerHTML = table(['รหัส', 'สมาชิก', 'ของรางวัล', 'แต้ม', 'สถานะ', 'เวลาแลก', 'ส่งมอบเมื่อ', 'ผู้ส่งมอบ', ''],
     r.map(d => [esc(d.redeemId), esc(d.memberId), esc(d.rewardName), fmt(d.points), d.status === 'pending' ? '<b class="red">รอรับ</b>' : '<span class="ok">รับแล้ว</span>', esc(d.createdAt), esc(d.doneAt), esc(d.staff),
       d.status === 'pending' ? `<button class="btn g" onclick="if(confirm('ยืนยันส่งมอบของรางวัล?'))completeRd('${esc(d.redeemId)}')">✅ ส่งมอบ</button>` : '']));
 }
@@ -495,7 +495,7 @@ function showRedeem(d, m) {
 }
 async function completeRd(id) {
   const r = await run(() => api('a.completeRedeem', { redeemId: id }));
-  if (r) { closeModal(); toast('ส่งมอบของรางวัลเรียบร้อย ✔'); if ($('#t-redeem').classList.contains('on')) loadRedeem(); }
+  if (r) { closeModal(); toast('ส่งมอบของรางวัลเรียบร้อย ✔'); if (QS('#t-redeem').classList.contains('on')) loadRedeem(); }
 }
 
 /* ================= MANAGE (Admin) ================= */
@@ -537,9 +537,9 @@ function show(v, t) {
 }
 async function loadEnt(name) {
   CUR = name; const e = ENT[name];
-  $('#entSel').innerHTML = Object.entries(ENT).map(([k, x]) => `<button class="${k === name ? 'on' : ''}" onclick="loadEnt('${k}')">${x.t}</button>`).join('');
+  QS('#entSel').innerHTML = Object.entries(ENT).map(([k, x]) => `<button class="${k === name ? 'on' : ''}" onclick="loadEnt('${k}')">${x.t}</button>`).join('');
   const r = await run(() => api('a.list', { sheet: name })); if (!r) return; ROWS = r;
-  $('#entList').innerHTML = `<div style="display:flex;gap:6px;margin:6px 0"><button class="btn" onclick="editEnt(-1)">+ เพิ่มใหม่</button><button onclick="loadEnt(CUR)">🔄 รีเฟรช</button></div>
+  QS('#entList').innerHTML = `<div style="display:flex;gap:6px;margin:6px 0"><button class="btn" onclick="editEnt(-1)">+ เพิ่มใหม่</button><button onclick="loadEnt(CUR)">🔄 รีเฟรช</button></div>
     <div class="hint">${e.hint}</div>` +
     table([...e.cols.map(c => esc(lbl(e, c))), 'จัดการ'], r.map((x, i) => [...e.cols.map(c => show(x[c], typ(e, c))), `<button onclick="editEnt(${i})">✏️</button><button onclick="delEnt(${i})">🗑️</button>`]));
 }
@@ -563,7 +563,7 @@ function editEnt(i) {
 async function saveEnt(i) {
   const e = ENT[CUR], obj = {};
   e.f.filter(f => f[2] !== 'ro').forEach(([k, , t]) => {
-    const el = $('#f_' + k); let v = t === 'b' ? el.checked : el.value.trim();
+    const el = QS('#f_' + k); let v = t === 'b' ? el.checked : el.value.trim();
     if (t === 'n' && v !== '') v = Number(v);
     obj[k] = v;
   });
@@ -586,48 +586,48 @@ async function delEnt(i) {
 /* ================= MARKETING (Admin) ================= */
 async function loadMkt() {
   const cps = await run(() => api('a.list', { sheet: 'Coupons' })); if (!cps) return;
-  $('#icp').innerHTML = cps.filter(c => isT(c.active)).map(c => `<option value="${esc(c.couponId)}">${esc(c.name)} (${esc(c.couponId)})</option>`).join('');
+  QS('#icp').innerHTML = cps.filter(c => isT(c.active)).map(c => `<option value="${esc(c.couponId)}">${esc(c.name)} (${esc(c.couponId)})</option>`).join('');
   const tiers = B.tiers.map(t => `<option value="tier:${esc(t)}">เฉพาะระดับ ${esc(t)}</option>`).join('');
-  $('#itg').innerHTML = `<option value="all">สมาชิกทุกคน</option>${tiers}<option value="ids">ระบุรายคน</option>`;
-  $('#btg').innerHTML = `<option value="all">เพื่อนทุกคนของ LINE OA</option>${tiers}`;
+  QS('#itg').innerHTML = `<option value="all">สมาชิกทุกคน</option>${tiers}<option value="ids">ระบุรายคน</option>`;
+  QS('#btg').innerHTML = `<option value="all">เพื่อนทุกคนของ LINE OA</option>${tiers}`;
 }
 async function issueCp() {
-  const tg = $('#itg').value;
-  const target = tg === 'ids' ? $('#iids').value.split(/[\s,]+/).filter(Boolean).map(s => s.toUpperCase()) : tg;
-  if (!$('#icp').value) return toast('ยังไม่มีคูปองที่เปิดใช้', 'err');
+  const tg = QS('#itg').value;
+  const target = tg === 'ids' ? QS('#iids').value.split(/[\s,]+/).filter(Boolean).map(s => s.toUpperCase()) : tg;
+  if (!QS('#icp').value) return toast('ยังไม่มีคูปองที่เปิดใช้', 'err');
   if (tg === 'ids' && !target.length) return toast('กรุณาใส่รหัสสมาชิก', 'err');
   if (!confirm('ยืนยันแจกคูปอง?')) return;
-  const r = await run(() => api('a.issueCoupon', { couponId: $('#icp').value, target, notify: $('#inoti').checked, message: $('#imsg').value.trim() }));
+  const r = await run(() => api('a.issueCoupon', { couponId: QS('#icp').value, target, notify: QS('#inoti').checked, message: QS('#imsg').value.trim() }));
   if (r) toast(`แจกสำเร็จ ${r.issued} คน (ข้าม ${r.skipped} คน เพราะครบสิทธิ์/โควตา)`);
 }
 async function sendBc() {
-  const text = $('#btx').value.trim(), image = $('#bim').value.trim();
+  const text = QS('#btx').value.trim(), image = QS('#bim').value.trim();
   if (!text && !image) return toast('กรุณาใส่ข้อความหรือรูป', 'err');
   if (image && !/^https:\/\/.+\.(jpe?g|png)(\?.*)?$/i.test(image)) return toast('URL รูปต้องเป็น https และลงท้าย .jpg/.png', 'err');
   if (!confirm('ยืนยันส่งข้อความ? (ส่งแล้วยกเลิกไม่ได้)')) return;
-  const r = await run(() => api('a.broadcast', { target: $('#btg').value, text, image }));
-  if (r) { toast('ส่งแล้ว ' + (r.sent === 'all' ? 'ถึงเพื่อนทุกคน' : r.sent + ' คน')); $('#btx').value = ''; $('#bim').value = ''; }
+  const r = await run(() => api('a.broadcast', { target: QS('#btg').value, text, image }));
+  if (r) { toast('ส่งแล้ว ' + (r.sent === 'all' ? 'ถึงเพื่อนทุกคน' : r.sent + ' คน')); QS('#btx').value = ''; QS('#bim').value = ''; }
 }
 
 /* ================= REPORT (Admin) ================= */
 async function loadReport() {
-  if (!$('#rf').value) { $('#rf').value = today(); $('#rt').value = today(); }
-  const r = await run(() => api('a.report', { from: $('#rf').value, to: $('#rt').value })); if (!r) return;
+  if (!QS('#rf').value) { QS('#rf').value = today(); QS('#rt').value = today(); }
+  const r = await run(() => api('a.report', { from: QS('#rf').value, to: QS('#rt').value })); if (!r) return;
   const K = (l, v) => `<div class="kpi">${l}<b>${v}</b></div>`;
-  $('#kpi').innerHTML = [K('ยอดขายสุทธิ', '฿' + fmt(r.total)), K('จำนวนบิล', fmt(r.orders)), K('เฉลี่ย/บิล', '฿' + fmt(r.avg)), K('ส่วนลดรวม', '฿' + fmt(r.discount)),
+  QS('#kpi').innerHTML = [K('ยอดขายสุทธิ', '฿' + fmt(r.total)), K('จำนวนบิล', fmt(r.orders)), K('เฉลี่ย/บิล', '฿' + fmt(r.avg)), K('ส่วนลดรวม', '฿' + fmt(r.discount)),
     K('บิลจากสมาชิก', Math.round(r.memberRatio * 100) + '%'), K('คูปองที่ถูกใช้', fmt(r.couponsUsed)), K('แต้มที่แจก', fmt(r.pointsIssued)),
     K('สมาชิกใหม่ / ทั้งหมด', fmt(r.newMembers) + ' / ' + fmt(r.totalMembers)), K('บิลยกเลิก', fmt(r.voids))].join('');
   const hrs = Object.keys(r.byHour).sort(), days = Object.keys(r.byDay).sort(), pays = Object.keys(r.byPay);
   draw('chH', 'bar', hrs.map(h => h + ':00'), hrs.map(h => r.byHour[h]), 'ยอดขายรายชั่วโมง (บาท)');
   draw('chD', 'line', days, days.map(d => r.byDay[d]), 'ยอดขายรายวัน (บาท)');
   draw('chP', 'doughnut', pays.map(payName), pays.map(p => r.byPay[p]), 'ช่องทางชำระเงิน');
-  $('#top').innerHTML = table(['#', 'เมนู', 'จำนวน', 'ยอดขาย'], r.top.map((p, i) => [i + 1, esc(p.name), fmt(p.qty), '฿' + fmt(p.amount)]));
-  $('#low').innerHTML = table(['สินค้า', 'คงเหลือ'], r.lowStock.map(p => [esc(p.name), `<b class="red">${p.stock}</b>`]));
+  QS('#top').innerHTML = table(['#', 'เมนู', 'จำนวน', 'ยอดขาย'], r.top.map((p, i) => [i + 1, esc(p.name), fmt(p.qty), '฿' + fmt(p.amount)]));
+  QS('#low').innerHTML = table(['สินค้า', 'คงเหลือ'], r.lowStock.map(p => [esc(p.name), `<b class="red">${p.stock}</b>`]));
 }
 function draw(id, type, labels, data, title) {
   if (charts[id]) charts[id].destroy();
   const colors = ['#E11D2A', '#FFC21A', '#7B2CBF', '#EC4899', '#111111', '#16a34a'];
-  charts[id] = new Chart($('#' + id), { type, data: { labels, datasets: [{ label: title, data, backgroundColor: type === 'doughnut' ? colors : '#E11D2A', borderColor: '#E11D2A', tension: .3 }] },
+  charts[id] = new Chart(QS('#' + id), { type, data: { labels, datasets: [{ label: title, data, backgroundColor: type === 'doughnut' ? colors : '#E11D2A', borderColor: '#E11D2A', tension: .3 }] },
     options: { maintainAspectRatio: false, plugins: { title: { display: true, text: title }, legend: { display: type === 'doughnut' } } } });
 }
 
@@ -635,20 +635,20 @@ function draw(id, type, labels, data, title) {
 async function loadShift() {
   let s; try { busy(1); s = await api('a.shift', {}); } catch (e) { return toast(e.message, 'err'); } finally { busy(0); }
   B.shift = s || null; renderShiftBadge();
-  $('#shiftBox').innerHTML = !s
+  QS('#shiftBox').innerHTML = !s
     ? `<h3>💰 เปิดกะ</h3><p class="muted">นับเงินทอนในลิ้นชักก่อนเริ่มขาย</p><label>เงินทอนตั้งต้น (บาท)</label><input id="oc" type="number" inputmode="numeric" value="0"><button class="btn big g" onclick="openShift()">เปิดกะ</button>`
     : `<h3>💰 กะปัจจุบัน</h3><p>เปิดโดย <b>${esc(s.staff)}</b><br>เมื่อ ${esc(s.openAt)}<br>เงินทอนตั้งต้น ฿${fmt(s.openCash)}</p>
        <label>เงินสดที่นับได้จริงตอนปิดกะ (บาท)</label><input id="cc" type="number" inputmode="numeric">
        <label>หมายเหตุ</label><input id="cn"><button class="btn big" onclick="closeShift()">ปิดกะ & สรุปยอด</button>`;
 }
 async function openShift() {
-  const r = await run(() => api('a.shift', { op: 'open', openCash: Number($('#oc').value || 0) }));
+  const r = await run(() => api('a.shift', { op: 'open', openCash: Number(QS('#oc').value || 0) }));
   if (r) { toast('เปิดกะแล้ว ✔'); loadShift(); }
 }
 async function closeShift() {
-  if ($('#cc').value === '') return toast('กรุณานับและกรอกเงินสดจริง', 'err');
+  if (QS('#cc').value === '') return toast('กรุณานับและกรอกเงินสดจริง', 'err');
   if (!confirm('ยืนยันปิดกะ?')) return;
-  const r = await run(() => api('a.shift', { op: 'close', closeCash: Number($('#cc').value), note: $('#cn').value }));
+  const r = await run(() => api('a.shift', { op: 'close', closeCash: Number(QS('#cc').value), note: QS('#cn').value }));
   if (!r) return;
   B.shift = null; renderShiftBadge();
   const d = Number(r.diff);
@@ -663,9 +663,9 @@ async function closeShift() {
 /* ================= DISPLAY ================= */
 let dPrev = null, dSound = false;
 function startDisplay() {
-  $('#login').hidden = true; $('#display').hidden = false;
+  QS('#login').hidden = true; QS('#display').hidden = false;
   document.body.addEventListener('click', () => {
-    dSound = true; $('#dHint').hidden = true;
+    dSound = true; QS('#dHint').hidden = true;
     try { speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {}
   }, { once: true });
   pollDisplay(); setInterval(pollDisplay, 5000);
@@ -673,8 +673,8 @@ function startDisplay() {
 async function pollDisplay() {
   try {
     const q = await api('p.queue');
-    $('#dPrep').innerHTML = q.preparing.map(n => `<span>${n}</span>`).join('') || '<p style="color:#666">-</p>';
-    $('#dReady').innerHTML = q.ready.map(n => `<span>${n}</span>`).join('') || '<p style="color:#666">-</p>';
+    QS('#dPrep').innerHTML = q.preparing.map(n => `<span>${n}</span>`).join('') || '<p style="color:#666">-</p>';
+    QS('#dReady').innerHTML = q.ready.map(n => `<span>${n}</span>`).join('') || '<p style="color:#666">-</p>';
     if (dPrev && dSound) q.ready.filter(n => !dPrev.includes(n)).forEach(speak);
     dPrev = q.ready;
   } catch (e) {}
