@@ -756,39 +756,55 @@ async function completeRd(id) {
   if (r) { closeModal(); toast('ส่งมอบของรางวัลเรียบร้อย ✔'); if (QS('#t-redeem').classList.contains('on')) loadRedeem(); }
 }
 
-/* ================= MANAGE (Admin) ================= */
+/* ================= MANAGE (Admin) v2 — รองรับอัปโหลดรูปจากเครื่อง ================= */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.upl{display:flex;gap:12px;align-items:center;background:#FFF7F7;border:1.5px dashed #F2C4C4;border-radius:16px;padding:10px}
+.upl img{width:96px;height:72px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid #F2D6D6}
+.upl .noimg{width:96px;height:72px;border-radius:10px;background:#fff;border:1px solid #F2D6D6;display:grid;place-items:center;color:#ccc;font-size:26px}
+label.upbtn{display:inline-flex;gap:8px;align-items:center;margin:0 4px 4px 0;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+td img.th2{width:56px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #eee}
+</style>`);
 const ENT = {
-  Products: { t: '🍗 สินค้า', key: 'productId', cols: ['productId','name','category','price','stock','barcode','cupId','sort','active'],
-    hint: 'ปล่อยช่อง "สต็อก" ว่าง = ไม่ตัดสต็อก • "รหัสแก้ว" ใส่ CUP1–CUP5 เฉพาะสินค้าแก้วสะสม • "URL รูป" ใส่ลิงก์รูปสินค้า (https) เพื่อแสดงรูปบนการ์ด',
-    f: [['productId','รหัส (ว่าง=อัตโนมัติ)'],['name','ชื่อสินค้า'],['category','หมวด'],['price','ราคา','n'],['stock','สต็อก','n'],['barcode','บาร์โค้ด'],['cupId','รหัสแก้ว'],['sort','ลำดับ','n'],['image','URL รูป'],['active','เปิดขาย','b']] },
-  Coupons: { t: '🎟️ คูปอง', key: 'couponId', cols: ['couponId','name','type','value','minSpend','pointsCost','perMember','quota','issued','validDays','public','active'],
-    hint: 'ประเภท: AMOUNT = ลดเป็นบาท • PERCENT = ลด % • FREEITEM = ของฟรี (ช่อง "มูลค่า" ใส่รหัสสินค้า เช่น F01)<br>แต้มที่ใช้แลก 0 = รับฟรี • "แสดงในแอป" = ลูกค้ากดรับเองได้ • ช่องจำกัด/โควตา ใส่ 0 = ไม่จำกัด • อายุ (วัน) นับจากวันที่ได้รับ',
-    f: [['couponId','รหัสคูปอง (ว่าง=อัตโนมัติ)'],['name','ชื่อคูปอง'],['type','ประเภท','sel:AMOUNT|PERCENT|FREEITEM'],['value','มูลค่า / รหัสสินค้า'],['minSpend','ยอดซื้อขั้นต่ำ','n'],['pointsCost','แต้มที่ใช้แลก','n'],['perMember','จำกัดต่อคน','n'],['quota','โควตารวม','n'],['validDays','อายุ (วัน)','n'],['startDate','เริ่ม','d'],['endDate','สิ้นสุด','d'],['image','URL รูป'],['public','แสดงในแอป','b'],['active','เปิดใช้','b'],['description','รายละเอียด','ta'],['issued','แจกแล้ว','ro']] },
+  Products: { t: '🍗 สินค้า', key: 'productId', cols: ['image','productId','name','category','price','stock','barcode','cupId','sort','active'],
+    hint: 'ปล่อยช่อง "สต็อก" ว่าง = ไม่ตัดสต็อก • "รหัสแก้ว" ใส่ CUP1–CUP5 เฉพาะสินค้าแก้วสะสม • รูปสินค้าแนะนำ PNG พื้นใส สี่เหลี่ยมจัตุรัส',
+    f: [['productId','รหัส (ว่าง=อัตโนมัติ)'],['name','ชื่อสินค้า'],['category','หมวด'],['price','ราคา','n'],['stock','สต็อก','n'],['barcode','บาร์โค้ด'],['cupId','รหัสแก้ว'],['sort','ลำดับ','n'],['active','เปิดขาย','b'],['image','รูปสินค้า','img']] },
+  Coupons: { t: '🎟️ คูปอง', key: 'couponId', cols: ['image','couponId','name','type','value','minSpend','pointsCost','perMember','quota','issued','validDays','public','active'],
+    hint: 'ประเภท: AMOUNT = ลดเป็นบาท • PERCENT = ลด % • FREEITEM = ของฟรี (ช่อง "มูลค่า" ใส่รหัสสินค้า เช่น F01)<br>แต้มที่ใช้แลก 0 = รับฟรี • "แสดงในแอป" = ลูกค้ากดรับเองได้ • ช่องจำกัด/โควตา ใส่ 0 = ไม่จำกัด • รูปคูปองแสดงด้านซ้ายของการ์ด',
+    f: [['couponId','รหัสคูปอง (ว่าง=อัตโนมัติ)'],['name','ชื่อคูปอง'],['type','ประเภท','sel:AMOUNT|PERCENT|FREEITEM'],['value','มูลค่า / รหัสสินค้า'],['minSpend','ยอดซื้อขั้นต่ำ','n'],['pointsCost','แต้มที่ใช้แลก','n'],['perMember','จำกัดต่อคน','n'],['quota','โควตารวม','n'],['validDays','อายุ (วัน)','n'],['startDate','เริ่ม','d'],['endDate','สิ้นสุด','d'],['public','แสดงในแอป','b'],['active','เปิดใช้','b'],['image','รูปคูปอง','img'],['description','รายละเอียด','ta'],['issued','แจกแล้ว','ro']] },
   Promotions: { t: '🔥 โปรโมชั่น', key: 'promoId', cols: ['promoId','title','type','value','minSpend','startDate','endDate','startHour','endHour','active'],
-    hint: 'PERCENT/AMOUNT = ลดทุกบิล • MEMBER_PERCENT = ลด % เฉพาะสมาชิก • POINTX = แต้มคูณ (มูลค่า 2 = x2) • BANNER = แสดงข่าวในแอปอย่างเดียว<br>ระบบเลือกโปรส่วนลดที่ลดมากที่สุด 1 โปรต่อบิล (ใช้ร่วมกับคูปองได้) • ชั่วโมง 15 ถึง 17 = 15:00–16:59 (ว่าง = ทั้งวัน)',
-    f: [['promoId','รหัส (ว่าง=อัตโนมัติ)'],['title','ชื่อโปร'],['type','ประเภท','sel:PERCENT|AMOUNT|MEMBER_PERCENT|POINTX|BANNER'],['value','มูลค่า','n'],['minSpend','ยอดซื้อขั้นต่ำ','n'],['startDate','เริ่ม','d'],['endDate','สิ้นสุด','d'],['startHour','ตั้งแต่ชั่วโมง (0-23)','n'],['endHour','ถึงชั่วโมง (0-24)','n'],['image','URL รูปแบนเนอร์'],['active','เปิดใช้','b'],['detail','รายละเอียด','ta']] },
-  Rewards: { t: '🎁 ของรางวัล', key: 'rewardId', cols: ['rewardId','name','pointsCost','stock','type','couponId','active'],
-    hint: 'item = ลูกค้ามารับของที่รถ (ได้ QR รหัส RD...) • coupon = ได้คูปองทันที (ใส่รหัสคูปอง) • สต็อกว่าง = ไม่จำกัด',
-    f: [['rewardId','รหัส (ว่าง=อัตโนมัติ)'],['name','ชื่อของรางวัล'],['pointsCost','แต้มที่ใช้','n'],['stock','สต็อก','n'],['type','ประเภท','sel:item|coupon'],['couponId','รหัสคูปอง (ถ้าเป็น coupon)'],['image','URL รูป'],['active','เปิดใช้','b'],['description','รายละเอียด','ta']] },
-  SpinPrizes: { t: '🎡 วงล้อ', key: 'prizeId', cols: ['prizeId','label','type','value','couponId','weight','color','active'],
-    hint: 'น้ำหนัก = โอกาสออก (เทียบกับผลรวมทั้งหมด) • points ใส่จำนวนแต้มในช่องมูลค่า • coupon ใส่รหัสคูปอง • none = ไม่ได้รางวัล',
-    f: [['prizeId','รหัส (ว่าง=อัตโนมัติ)'],['label','ข้อความบนวงล้อ'],['type','ประเภท','sel:points|coupon|none'],['value','มูลค่า (แต้ม)','n'],['couponId','รหัสคูปอง'],['weight','น้ำหนัก','n'],['color','สี','c'],['active','เปิดใช้','b']] },
-  Locations: { t: '📍 จุดจอดรถ', key: 'locId', cols: ['locId','date','place','openTime','closeTime','mapUrl','note','active'],
+    hint: 'PERCENT/AMOUNT = ลดทุกบิล • MEMBER_PERCENT = ลด % เฉพาะสมาชิก • POINTX = แต้มคูณ • BANNER = แสดงข่าวอย่างเดียว<br>ถ้ายังไม่มีแบนเนอร์รูป แอปลูกค้าจะใช้โปรโมชั่นเหล่านี้ทำสไลด์ตัวอักษรให้อัตโนมัติ',
+    f: [['promoId','รหัส (ว่าง=อัตโนมัติ)'],['title','ชื่อโปร'],['type','ประเภท','sel:PERCENT|AMOUNT|MEMBER_PERCENT|POINTX|BANNER'],['value','มูลค่า','n'],['minSpend','ยอดซื้อขั้นต่ำ','n'],['startDate','เริ่ม','d'],['endDate','สิ้นสุด','d'],['startHour','ตั้งแต่ชั่วโมง (0-23)','n'],['endHour','ถึงชั่วโมง (0-24)','n'],['active','เปิดใช้','b'],['image','รูป','img'],['detail','รายละเอียด','ta']] },
+  Banners: { t: '🖼️ แบนเนอร์/สไลด์', key: 'bannerId', cols: ['image','bannerId','position','title','link','sort','startDate','endDate','active'],
+    hint: '<b>ตำแหน่ง:</b> home = สไลด์หน้าแรก (1200×600) • promo = แถบ "โปรโมชั่นเพิ่มเติม" (1200×300) • coupons / rewards / games / news = ภาพหัวของหน้านั้น (1200×700)<br><b>ลิงก์เมื่อกด:</b> เว้นว่าง = กดไม่ได้ • <code>page:coupons</code> = ไปหน้าคูปอง (coupons / rewards / games / news / me) • หรือ https://...',
+    f: [['bannerId','รหัส (ว่าง=อัตโนมัติ)'],['position','ตำแหน่ง','sel:home|promo|coupons|rewards|games|news'],['title','ชื่อ (ไว้จำ)'],['link','ลิงก์เมื่อกด'],['sort','ลำดับ','n'],['startDate','เริ่มแสดง','d'],['endDate','หยุดแสดง','d'],['active','แสดง','b'],['image','รูปแบนเนอร์','img']] },
+  News: { t: '📰 ข่าวสาร/กิจกรรม', key: 'newsId', cols: ['image','newsId','type','title','date','link','active'],
+    hint: 'activity = กิจกรรม (แสดงเป็นแบนเนอร์ใหญ่ ถ้ามีรูป) • news = ข่าวสาร • alert = แจ้งเตือน<br>ลูกค้าเห็นที่หน้า "กิจกรรม & ข่าวสาร" (กดกระดิ่ง 🔔) ข่าวใหม่จะขึ้นตัวเลขแดงบนกระดิ่ง',
+    f: [['newsId','รหัส (ว่าง=อัตโนมัติ)'],['type','ประเภท','sel:activity|news|alert'],['title','หัวข้อ'],['date','วันที่','d'],['link','ลิงก์ (ไม่บังคับ)'],['active','แสดง','b'],['image','รูป','img'],['detail','รายละเอียด','ta']] },
+  Rewards: { t: '🎁 ของรางวัล', key: 'rewardId', cols: ['image','rewardId','name','category','pointsCost','stock','type','couponId','active'],
+    hint: 'หมวด = แท็บในหน้าแลกของ • item = ลูกค้ามารับของที่ร้าน (ได้ QR รหัส RD...) • coupon = ได้คูปองทันที (ใส่รหัสคูปอง) • สต็อกว่าง = ไม่จำกัด',
+    f: [['rewardId','รหัส (ว่าง=อัตโนมัติ)'],['name','ชื่อของรางวัล'],['category','หมวด','sel:ของกิน|เครื่องดื่ม|ของใช้|อื่นๆ'],['pointsCost','แต้มที่ใช้','n'],['stock','สต็อก','n'],['type','ประเภท','sel:item|coupon'],['couponId','รหัสคูปอง (ถ้าเป็น coupon)'],['active','เปิดใช้','b'],['image','รูปของรางวัล','img'],['description','รายละเอียด','ta']] },
+  SpinPrizes: { t: '🎡 วงล้อ', key: 'prizeId', cols: ['prizeId','label','type','value','couponId','weight','active'],
+    hint: 'น้ำหนัก = โอกาสออก (เทียบกับผลรวม) • points ใส่จำนวนแต้มในช่องมูลค่า • coupon ใส่รหัสคูปอง • none = ไม่ได้รางวัล',
+    f: [['prizeId','รหัส (ว่าง=อัตโนมัติ)'],['label','ข้อความบนวงล้อ'],['type','ประเภท','sel:points|coupon|none'],['value','มูลค่า (แต้ม)','n'],['couponId','รหัสคูปอง'],['weight','น้ำหนัก','n'],['active','เปิดใช้','b']] },
+  Locations: { t: '📍 จุดจอด/สาขา', key: 'locId', cols: ['locId','date','place','openTime','closeTime','mapUrl','note','active'],
     hint: 'ใส่ล่วงหน้าได้ แอปจะแสดง 7 วันข้างหน้า • ลิงก์แผนที่ คัดลอกจากปุ่ม "แชร์" ใน Google Maps',
     f: [['locId','รหัส (ว่าง=อัตโนมัติ)'],['date','วันที่','d'],['place','สถานที่'],['mapUrl','ลิงก์ Google Maps'],['openTime','เปิด','tm'],['closeTime','ปิด','tm'],['active','แสดง','b'],['note','หมายเหตุ','ta']] },
-  Cups: { t: '🥤 แก้วสะสม', key: 'cupId', cols: ['cupId','name','theme','slogan','color'],
+  Cups: { t: '🥤 แก้วสะสม', key: 'cupId', cols: ['image','cupId','name','theme','slogan','color'],
     hint: 'รหัสแก้วต้องตรงกับช่อง "รหัสแก้ว" ในสินค้า',
-    f: [['cupId','รหัสแก้ว'],['name','ชื่อลาย'],['theme','ธีม'],['slogan','สโลแกน'],['color','สี','c'],['image','URL รูป']] },
+    f: [['cupId','รหัสแก้ว'],['name','ชื่อลาย'],['theme','ธีม'],['slogan','สโลแกน'],['color','สี','c'],['image','รูปแก้ว','img']] },
   Staff: { t: '👤 พนักงาน', key: 'staffId', cols: ['staffId','name','pin','role','active'],
-    hint: 'admin = เห็นทุกเมนู • cashier = ขายของ คิว สมาชิก แลกรางวัล เปิด/ปิดกะ • ปิด "ใช้งาน" เมื่อพนักงานลาออก • PIN ห้ามซ้ำกัน',
+    hint: 'admin = เห็นทุกเมนู • cashier = ขายของ คิว สมาชิก แลกรางวัล เปิด/ปิดกะ • PIN ห้ามซ้ำกัน',
     f: [['staffId','รหัส (ว่าง=อัตโนมัติ)'],['name','ชื่อ'],['pin','PIN (4-6 หลัก)'],['role','สิทธิ์','sel:cashier|admin'],['active','ใช้งาน','b']] },
-  Settings: { t: '🔧 ตั้งค่าร้าน', key: 'key', cols: ['key','value','note'],
-    hint: 'แก้เฉพาะช่อง "ค่า" • TIERS เป็นรูปแบบ JSON ระวังเครื่องหมาย [ ] { } " ให้ครบ',
+  Settings: { t: '🔧 ตั้งค่าร้าน / รูปร้าน', key: 'key', cols: ['key','value','note'],
+    hint: '<b>รูปร้าน:</b> กด ✏️ ที่แถว LOGO_IMG (โลโก้) • MASCOT_IMG (มาสคอต PNG พื้นใส) • RECEIPT_HEADER_IMG (หัวใบเสร็จ LINE ทั้งแผ่น 1040×520 ไม่บังคับ) • POS_BANNER_IMG (รูปในแบนเนอร์ POS) แล้วกด "เลือกรูปจากเครื่อง"<br>TIERS เป็น JSON ระวังเครื่องหมาย [ ] { } " ให้ครบ',
     f: [['key','ชื่อค่า'],['note','คำอธิบาย'],['value','ค่า','ta']] }
 };
+let EDITF = [];
+const isImgKey = k => /_IMG$/.test(String(k || ''));
 const lbl = (e, c) => (e.f.find(f => f[0] === c) || [c, c])[1].replace(/ \(ว่าง=อัตโนมัติ\)/, '');
 const typ = (e, c) => (e.f.find(f => f[0] === c) || [])[2] || '';
 function show(v, t) {
+  if (t === 'img') return v ? `<img class="th2" src="${esc(v)}" alt="">` : '<span class="muted">-</span>';
   if (t === 'b') return isT(v) ? '✅' : '❌';
   if (t === 'c') return `<span class="sw" style="background:${esc(v)}"></span> ${esc(v)}`;
   const s = String(v ?? ''); return esc(s.length > 40 ? s.slice(0, 40) + '…' : s);
@@ -799,10 +815,17 @@ async function loadEnt(name) {
   const r = await run(() => api('a.list', { sheet: name })); if (!r) return; ROWS = r;
   QS('#entList').innerHTML = `<div class="toolbar" style="margin-top:12px"><button class="btn" onclick="editEnt(-1)"><i class="fa-solid fa-plus"></i> เพิ่มใหม่</button><button onclick="loadEnt(CUR)"><i class="fa-solid fa-rotate"></i> รีเฟรช</button></div>
     <div class="hint">${e.hint}</div>` +
-    table([...e.cols.map(c => esc(lbl(e, c))), 'จัดการ'], r.map((x, i) => [...e.cols.map(c => show(x[c], typ(e, c))), `<button onclick="editEnt(${i})"><i class="fa-solid fa-pen"></i></button><button onclick="delEnt(${i})"><i class="fa-regular fa-trash-can"></i></button>`]));
+    table([...e.cols.map(c => c === 'image' ? 'รูป' : esc(lbl(e, c))), 'จัดการ'], r.map((x, i) => [...e.cols.map(c => show(x[c], name === 'Settings' && c === 'value' && isImgKey(x.key) ? 'img' : typ(e, c))),
+      `<button onclick="editEnt(${i})"><i class="fa-solid fa-pen"></i></button><button onclick="delEnt(${i})"><i class="fa-regular fa-trash-can"></i></button>`]));
 }
 function field(k, l, t, v, lock) {
   v = v ?? ''; const id = 'f_' + k, ro = lock ? 'readonly' : '';
+  if (t === 'img') return `<div style="grid-column:1/-1"><label>${l}</label><div class="upl">
+      ${v ? `<img id="pv_${k}" src="${esc(v)}" alt="">` : `<div class="noimg" id="pv_${k}"><i class="fa-regular fa-image"></i></div>`}
+      <div style="flex:1"><input type="hidden" id="${id}" value="${esc(v)}">
+        <label class="btn upbtn"><i class="fa-solid fa-upload"></i> เลือกรูปจากเครื่อง<input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="pickImg(this,'${k}')"></label>
+        <button type="button" onclick="clearImg('${k}')"><i class="fa-regular fa-trash-can"></i> ลบรูป</button>
+        <div class="muted" id="st_${k}" style="font-size:12px">${v ? 'มีรูปแล้ว' : 'ยังไม่มีรูป • รองรับ JPG / PNG'}</div></div></div></div>`;
   if (t === 'b') return `<div><label class="chk"><input type="checkbox" id="${id}" ${isT(v) || (v === '' && k === 'active') ? 'checked' : ''}> ${l}</label></div>`;
   let inp;
   if (t && t.startsWith('sel:')) inp = `<select id="${id}">${t.slice(4).split('|').map(o => `<option ${String(v) === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
@@ -815,12 +838,45 @@ function field(k, l, t, v, lock) {
 }
 function editEnt(i) {
   const e = ENT[CUR], x = i >= 0 ? ROWS[i] : {};
-  modal(`<h3>${i >= 0 ? '✏️ แก้ไข' : '➕ เพิ่ม'} ${e.t}</h3><div class="form">${e.f.filter(f => f[2] !== 'ro').map(([k, l, t]) => field(k, l, t, x[k], i >= 0 && k === e.key)).join('')}</div>
+  EDITF = e.f.filter(f => f[2] !== 'ro').map(f => CUR === 'Settings' && f[0] === 'value' && isImgKey(x.key) ? [f[0], 'รูป', 'img'] : f);
+  modal(`<h3>${i >= 0 ? '✏️ แก้ไข' : '➕ เพิ่ม'} ${e.t}</h3><div class="form">${EDITF.map(([k, l, t]) => field(k, l, t, x[k], i >= 0 && k === e.key)).join('')}</div>
     <button class="btn big" onclick="saveEnt(${i})"><i class="fa-solid fa-floppy-disk"></i> บันทึก</button><button style="width:100%" onclick="closeModal()">ยกเลิก</button>`);
+}
+function shrinkImg(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height)), w = Math.round(img.width * s), h = Math.round(img.height * s);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL(file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png', .88));
+    };
+    img.onerror = () => rej(new Error('อ่านไฟล์รูปไม่ได้'));
+    img.src = url;
+  });
+}
+async function pickImg(inp, k) {
+  const f = inp.files[0]; if (!f) return;
+  if (!/^image\//.test(f.type)) return toast('กรุณาเลือกไฟล์รูปภาพ', 'err');
+  const st = QS('#st_' + k); st.textContent = 'กำลังอัปโหลด...';
+  try {
+    busy(1);
+    const data = await shrinkImg(f, 1400);
+    const r = await api('a.upload', { data, name: f.name.replace(/\.[^.]+$/, '') });
+    QS('#f_' + k).value = r.url;
+    const pv = QS('#pv_' + k), im = document.createElement('img'); im.id = 'pv_' + k; im.src = data; pv.replaceWith(im);
+    st.innerHTML = '<b class="ok">อัปโหลดแล้ว ✔</b> กด "บันทึก" เพื่อใช้รูปนี้';
+  } catch (e) { st.textContent = 'อัปโหลดไม่สำเร็จ'; toast(e.message, 'err'); }
+  finally { busy(0); inp.value = ''; }
+}
+function clearImg(k) {
+  QS('#f_' + k).value = '';
+  const pv = QS('#pv_' + k), d = document.createElement('div'); d.className = 'noimg'; d.id = 'pv_' + k; d.innerHTML = '<i class="fa-regular fa-image"></i>'; pv.replaceWith(d);
+  QS('#st_' + k).textContent = 'ลบรูปแล้ว กด "บันทึก" เพื่อยืนยัน';
 }
 async function saveEnt(i) {
   const e = ENT[CUR], obj = {};
-  e.f.filter(f => f[2] !== 'ro').forEach(([k, , t]) => {
+  EDITF.forEach(([k, , t]) => {
     const el = QS('#f_' + k); let v = t === 'b' ? el.checked : el.value.trim();
     if (t === 'n' && v !== '') v = Number(v);
     obj[k] = v;
@@ -828,11 +884,12 @@ async function saveEnt(i) {
   if (CUR === 'Settings' && !obj.key) return toast('กรุณาใส่ชื่อค่า', 'err');
   if (CUR === 'Staff' && !/^\d{4,6}$/.test(String(obj.pin))) return toast('PIN ต้องเป็นตัวเลข 4-6 หลัก', 'err');
   if (CUR === 'Staff' && ROWS.some(x => String(x.pin) === String(obj.pin) && x.staffId !== obj.staffId)) return toast('PIN นี้ซ้ำกับพนักงานคนอื่น', 'err');
+  if (CUR === 'Banners' && !obj.image) return toast('กรุณาเลือกรูปแบนเนอร์', 'err');
   if (i < 0 && !obj[e.key]) delete obj[e.key];
   const r = await run(() => api('a.save', { sheet: CUR, obj }));
   if (!r) return;
   closeModal(); toast('บันทึกแล้ว ✔'); await loadEnt(CUR);
-  if (CUR === 'Products' || CUR === 'Settings') { B = await api('a.bootstrap'); renderCats(); }
+  if (CUR === 'Products' || CUR === 'Settings') { B = await api('a.bootstrap'); renderCats(); applyBrand(); }
 }
 async function delEnt(i) {
   const e = ENT[CUR], id = ROWS[i][e.key];
@@ -840,6 +897,20 @@ async function delEnt(i) {
   const r = await run(() => api('a.remove', { sheet: CUR, id }));
   if (r) { toast('ลบแล้ว'); loadEnt(CUR); if (CUR === 'Products') { B = await api('a.bootstrap'); renderCats(); } }
 }
+/* ---------- ใช้โลโก้ / มาสคอต / รูปแบนเนอร์ ที่อัปโหลด ---------- */
+function applyBrand() {
+  const s = (B && B.settings) || {};
+  const put = (el, url) => { if (!el || !url) return; const n = document.createElement('img'); n.className = el.className.replace(' emo', ''); n.src = url; n.alt = ''; el.replaceWith(n); };
+  if (s.LOGO_IMG) QSA('.brand .lg, .pinbox .lg').forEach(el => el.innerHTML = `<img src="${esc(s.LOGO_IMG)}" alt="">`);
+  put(QS('.mascot'), s.MASCOT_IMG);
+  if (s.POS_BANNER_IMG) { const b = QS('.banner'), o = b && b.querySelector('img,.emo'); if (o) { const n = document.createElement('img'); n.src = s.POS_BANNER_IMG; n.alt = ''; o.replaceWith(n); } }
+  if (s.TAGLINE) QS('#tagline').textContent = s.TAGLINE;
+  localStorage.setItem('kj_logo', s.LOGO_IMG || '');
+}
+(function () { const l = localStorage.getItem('kj_logo'); if (l) QSA('.pinbox .lg').forEach(e => e.innerHTML = `<img src="${esc(l)}" alt="">`); })();
+const _startBase = start;
+start = async function () { await _startBase(); applyBrand(); };
+
 
 /* ================= MARKETING (Admin) ================= */
 async function loadMkt() {

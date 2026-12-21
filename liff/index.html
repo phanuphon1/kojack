@@ -3,104 +3,189 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>สมาชิก</title>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sriracha&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script>function imgFail(e,t){var d=document.createElement('div');d.className=(e.className||'')+' emo';d.textContent=t;e.replaceWith(d);}</script>
 <style>
-:root{--red:#E4141B;--pink:#FFF1F1;--line:#F6DADA;--ink:#222;--mut:#8a8a8a;--yel:#FFC21A;--ok:#16a34a;--sh:0 8px 22px rgba(200,10,20,.10);--grad:linear-gradient(180deg,#FF4045,#E4141B 55%,#C80A10)}
+:root{--red:#E4141B;--red2:#B8070D;--bg:#F6F0F0;--ink:#1d1d1d;--mut:#8a8a8a;--gold:#FFC83D;--ok:#16a34a;--sh:0 6px 18px rgba(150,0,10,.10);--grad:linear-gradient(180deg,#FF3B40,#E4141B 55%,#C50910)}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Kanit,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#FFF6F5;color:var(--ink);padding-bottom:100px;min-height:100vh}
+body{background:var(--bg);color:var(--ink);padding-bottom:110px;min-height:100vh}
+button{font-family:Kanit,sans-serif;cursor:pointer}
 .emo{display:grid;place-items:center;line-height:1}
 .muted{color:var(--mut)}.center{text-align:center}.red{color:var(--red)}
-.hero{background:linear-gradient(120deg,#A9050B,#E4141B 55%,#F03036);color:#fff;padding:16px 16px 74px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(300px 120px at 70% 0,rgba(255,255,255,.2),transparent 70%);pointer-events:none}
-.top{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
-.lg{width:48px;height:48px;border-radius:14px;background:linear-gradient(180deg,#FF6B3D,#E4141B);display:grid;place-items:center;font-size:24px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.lg img{width:100%;height:100%;object-fit:contain}
-.top h1{font-size:22px;font-weight:800;line-height:1.05}.top small{font-size:12px}
-.ptsPill{display:inline-flex;gap:6px;align-items:center;margin-top:12px;background:rgba(80,0,0,.3);padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px;position:relative;z-index:2}
-.ptsPill i{color:var(--yel)}
-.mascot{position:absolute;right:0;bottom:30px;height:118px;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
-.mascot.emo{font-size:80px;height:auto;right:10px}
-.wrap{padding:0 14px;margin-top:-58px;position:relative;z-index:3}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;color:#fff;padding:14px 16px 0;min-height:236px;overflow:hidden;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='none'%3E%3Cpath d='M-20 210 C90 120 210 250 420 90' stroke='%23E4141B' stroke-width='14' fill='none' opacity='.55'/%3E%3Cpath d='M-20 240 C120 160 250 270 420 140' stroke='%23FF3B40' stroke-width='4' fill='none' opacity='.7'/%3E%3Cpath d='M180 -10 C260 60 330 20 420 60' stroke='%23B8070D' stroke-width='22' fill='none' opacity='.5'/%3E%3C/svg%3E") center/100% 100% no-repeat,
+  radial-gradient(110% 80% at 100% 0,#8a0008 0,transparent 60%),linear-gradient(165deg,#0B0001 0%,#260003 45%,#6B0007 100%)}
+.hero.home{min-height:0;padding-bottom:92px}
+.hero.art{background-size:cover;background-position:center;min-height:250px}
+.hero.art .hhead,.hero.art .mascot{display:none}
+.htop{display:flex;align-items:center;gap:10px;position:relative;z-index:3}
+.lg{width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#FF5A5F,#E4141B);display:grid;place-items:center;font-size:26px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4);flex-shrink:0}
+.lg img{width:100%;height:100%;object-fit:cover}
+.htop h1{font-size:23px;font-weight:800;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.htop small{font-size:12.5px;opacity:.92}
+.bell{margin-left:auto;position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:0;font-size:19px;flex-shrink:0}
+.bell b{position:absolute;top:-3px;right:-3px;background:var(--red);border:2px solid #fff;min-width:20px;height:20px;padding:0 4px;border-radius:10px;font-size:11px;display:grid;place-items:center}
+.coin{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);padding:4px 14px 4px 5px;border-radius:999px;font-weight:600;font-size:15px;position:relative;z-index:3}
+.coin i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1A8,#FFC21A 55%,#D98E00);display:grid;place-items:center;color:#9a5b00;font-size:12px}
+.mascot{position:absolute;right:-8px;bottom:0;height:185px;z-index:2;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.hero.home .mascot{height:150px;bottom:62px;right:-4px}
+.mascot.emo{font-size:96px;height:auto}
+.hhead{position:relative;z-index:3;margin:16px 0 40px;max-width:66%}
+.hhead .t1{font-size:36px;font-weight:800;font-style:italic;line-height:1.02;color:#FF2A2F;transform:skew(-5deg);
+  text-shadow:2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,0 8px 14px rgba(0,0,0,.45)}
+.hhead .t2{font-size:24px;font-weight:800;font-style:italic;margin-top:4px;text-shadow:0 3px 8px rgba(0,0,0,.5)}
+.hhead .t3{font-size:13.5px;margin-top:4px;opacity:.92}
+
+/* ---------- LAYOUT ---------- */
+.wrap{padding:0 14px;margin-top:-30px;position:relative;z-index:4}
+.wrap.home{margin-top:-84px}
 .page{display:none}.page.on{display:block}
-.btn{border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;background:var(--grad);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 14px rgba(228,20,27,.28)}
-.btn.yel{background:linear-gradient(180deg,#FFD54A,#FFB300);color:#3a2200;box-shadow:0 6px 14px rgba(255,179,0,.3)}
-.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--line);box-shadow:none}
-.btn.full{width:100%;margin-top:12px;padding:14px;font-size:17px}.btn.sm{padding:7px 14px;font-size:13px}.btn:disabled{opacity:.4}
-.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
-.phead h2{font-size:20px;color:var(--red);display:flex;gap:8px;align-items:center}
-h3.sec{margin:20px 2px 10px;font-size:17px;display:flex;align-items:center;gap:8px}h3.sec i{color:var(--red)}
-.mcard{background:#fff;border-radius:24px;padding:16px;box-shadow:0 12px 30px rgba(200,10,20,.18);position:relative;overflow:hidden}
-.mcard:before{content:'';position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#FFE3E3,transparent 70%)}
-.mc-top{display:flex;align-items:center;gap:12px;position:relative}
-.mc-top img,.mc-top .av{width:52px;height:52px;border-radius:50%;border:3px solid #FFE0E0;object-fit:cover}
-.av{display:grid;place-items:center;background:var(--pink);color:var(--red);font-size:20px}
-.mc-id{font-size:12px;color:var(--mut);letter-spacing:1px}
-.badge{margin-left:auto;background:var(--grad);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-.badge i{color:var(--yel)}
-.tier-King .badge{background:linear-gradient(180deg,#3a3a3a,#000)}.tier-Power .badge{background:linear-gradient(180deg,#FF9A3D,#E4141B)}.tier-Cool .badge{background:linear-gradient(180deg,#9B5CE0,#6A1FB5)}
-.mc-pts{margin:12px 0 2px;position:relative;color:#555}.mc-pts b{font-size:46px;font-weight:800;color:var(--red);line-height:1}
-.bar{height:10px;background:#FFE6E6;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#FF8A00,#E4141B);border-radius:10px}
-.mcard small{display:block;color:#666;font-size:12.5px;position:relative}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.quick button{background:#fff;border:0;border-radius:18px;padding:12px 2px;box-shadow:var(--sh);font-size:12.5px;color:#333}
-.quick button i{width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--red);display:grid;place-items:center;margin:0 auto 6px;font-size:19px}
-.queue{margin-top:12px;padding:14px;border-radius:18px;background:#FFF6E0;border:1.5px solid #FFD66B;display:flex;align-items:center;gap:10px}
-.queue b{font-size:30px;color:var(--red);font-weight:800}.queue.ready{background:#E9FBEF;border-color:#4ade80}
-.banner{position:relative;border-radius:22px;background:linear-gradient(100deg,#FFE9E6,#FFF6F2 60%,#FFE1DD);height:112px;display:flex;align-items:center;padding-left:18px;overflow:hidden;box-shadow:var(--sh);margin-top:14px}
-.banner b{font-family:Sriracha,cursive;color:var(--red);font-size:23px;line-height:1.15;transform:rotate(-6deg);z-index:2;text-shadow:0 2px 0 #fff}
-.banner img,.banner .emo{position:absolute;right:6px;bottom:-4px;height:114px;font-size:76px}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 14px rgba(228,20,27,.3);text-decoration:none}
+.btn.full{width:100%;margin-top:12px;padding:14px;font-size:17px}
+.btn.sm{padding:7px 14px;font-size:13px}.btn.yel{background:linear-gradient(180deg,#FFD54A,#FFB300);color:#3a2200}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid #F2D6D6;box-shadow:none}
+.btn:disabled{opacity:.45}
+.card{background:#fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.shd{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.shd b{font-size:17px;font-weight:700}.shd a{color:var(--red);font-size:14px;font-weight:600;cursor:pointer}
+.chips{display:flex;gap:6px;background:#fff;border-radius:24px;padding:7px;box-shadow:var(--sh);margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:1;white-space:nowrap;border:0;background:#F4EEEE;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;color:#333}
+.chips button.on{background:var(--grad);color:#fff;box-shadow:0 6px 12px rgba(228,20,27,.3)}
+
+/* ---------- SLIDER ---------- */
+.slider{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.12)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:2/1;position:relative;cursor:pointer;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.txt{background:radial-gradient(60% 90% at 85% 60%,#FF4A2F 0,transparent 70%),linear-gradient(120deg,#2a0003,#9C0710 55%,#E4141B);color:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.slide.txt small{font-weight:800;font-style:italic;font-size:16px;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.slide.txt b{display:block;font-size:30px;font-weight:800;font-style:italic;color:#FFD23F;line-height:1.05;max-width:68%;text-shadow:0 3px 0 #7a0006,0 6px 10px rgba(0,0,0,.4)}
+.slide.txt p{font-size:13.5px;font-style:italic;max-width:62%;margin-top:4px}
+.slide .pill{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;margin-top:8px;background:var(--grad);border:1.5px solid #fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.slide .big{position:absolute;right:-4px;bottom:-12px;font-size:118px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.sdots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}
+.sdots i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.6);cursor:pointer;transition:.25s}.sdots i.on{background:var(--red);width:28px}
+
+/* ---------- MEMBER CARD ---------- */
+.mcard{background:#fff;border-radius:26px;padding:16px;margin-top:14px;box-shadow:0 12px 28px rgba(150,0,10,.13)}
+.mtop{display:flex;align-items:center;gap:12px}
+.mtop img,.mtop .av{width:60px;height:60px;border-radius:50%;border:3px solid #FFD6D6;object-fit:cover;flex-shrink:0}
+.av{display:grid;place-items:center;background:#FFF0F0;color:var(--red);font-size:22px}
+.mtop b{font-size:20px;font-weight:700}.mtop .id{color:#777;font-size:14px;letter-spacing:.5px}
+.tier{margin-left:auto;background:var(--grad);color:#fff;padding:7px 16px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 6px 12px rgba(228,20,27,.3);white-space:nowrap}
+.tier i{color:#FFD23F}
+.ptsbig{margin-top:12px;font-size:22px;font-weight:700}.ptsbig b{font-size:54px;color:var(--red);font-weight:800;line-height:1;margin-right:6px}
+.bar{height:11px;border-radius:10px;background:#F2E3E3;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#FF7A00,#E4141B)}
+.minfo{font-size:13.5px;color:#555;line-height:1.55}
+.qrbtn{position:relative;width:100%;margin-top:14px;padding:15px;font-size:18px;border:0;border-radius:999px;background:var(--grad);color:#fff;font-weight:600;box-shadow:0 8px 18px rgba(228,20,27,.35)}
+.qrbtn .fa-chevron-right{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.quick button{position:relative;background:#fff;border:0;border-radius:20px;padding:13px 2px 10px;box-shadow:var(--sh);font-size:13px;color:#222;font-weight:500}
+.quick button>i{display:block;font-size:28px;color:var(--red);margin-bottom:6px}
+.nb{position:absolute;top:6px;right:12px;background:var(--red);color:#fff;font-size:11px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;display:grid;place-items:center;border:2px solid #fff;font-style:normal}
+.queue{margin-top:12px;padding:12px 14px;border-radius:18px;background:#FFF6E0;border:1.5px solid #FFD66B;display:flex;align-items:center;gap:10px;font-weight:500}
+.queue b{font-size:28px;color:var(--red);font-weight:800}.queue.ready{background:#E9FBEF;border-color:#4ade80}
+.strip{border-radius:18px;overflow:hidden;box-shadow:var(--sh);margin-bottom:10px;cursor:pointer}
+.strip img{width:100%;display:block;aspect-ratio:4/1;object-fit:cover}
+.strip.txt{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:radial-gradient(50% 120% at 70% 50%,#FF5A2F 0,transparent 70%),linear-gradient(110deg,#170002,#6B0007 45%,#C40A10)}
+.strip.txt b{font-size:20px;font-weight:800;font-style:italic;color:#FFD23F;display:block;line-height:1.1}
+.strip.txt small{font-size:12.5px}
+.strip.txt .pill{margin-left:auto;background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
 .loc{display:flex;align-items:center;gap:10px}
-.loc .d{width:54px;height:54px;border-radius:16px;background:var(--pink);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:11.5px;text-align:center;flex-shrink:0;line-height:1.15;padding:2px}
+.loc .d{width:56px;height:56px;border-radius:16px;background:#FFF0F0;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:11.5px;text-align:center;flex-shrink:0;line-height:1.15;padding:2px}
 .loc .d.now{background:var(--grad);color:#fff;font-size:14px}
-.promo{border-left:5px solid var(--red)}.promo img{width:100%;border-radius:14px;margin-bottom:8px}
 .cups{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
-.cup{background:linear-gradient(180deg,#FFF9EC,#FFF1DC);border:1.5px solid #F8E1BE;border-radius:16px;padding:10px 2px 8px;opacity:.55;position:relative}
+.cup{background:#fff;border:1.5px solid #F2E3E3;border-radius:16px;padding:10px 2px 8px;opacity:.55;position:relative}
 .cup.got{opacity:1;border-color:var(--c);box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.cup>i{font-size:28px;color:#D9CBB0}.cup.got>i{color:var(--c)}
-.cup small{display:block;font-size:11px;margin-top:4px}
+.cup>i{font-size:26px;color:#D9CBB0}.cup.got>i{color:var(--c)}.cup small{display:block;font-size:11px;margin-top:4px}
 .cup .ck{position:absolute;top:-6px;right:-4px;background:var(--ok);color:#fff;width:20px;height:20px;border-radius:50%;font-size:10px;display:grid;place-items:center}
-.coupon{display:flex;background:#fff;border-radius:18px;margin-bottom:12px;overflow:hidden;cursor:pointer;box-shadow:var(--sh);position:relative}
-.coupon .l{background:var(--grad);color:#fff;width:82px;display:grid;place-items:center;font-size:30px;position:relative;flex-shrink:0}
-.coupon .l:after{content:'';position:absolute;right:-2px;top:8px;bottom:8px;border-right:3px dashed #fff}
-.coupon .r{padding:12px 14px 26px;flex:1}.coupon .r b{display:block;font-size:16px}.coupon small{font-size:12px;color:#777}
-.coupon .use{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--red);font-weight:600}
+
+/* ---------- COUPON ---------- */
+.cpn{display:flex;background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden;position:relative;margin-bottom:12px;min-height:118px;cursor:pointer}
+.cpn .im{width:36%;flex-shrink:0;background:#FFE9E3;display:grid;place-items:center}
+.cpn .im img{width:100%;height:100%;object-fit:cover}.cpn .im .emo{font-size:52px}
+.cpn .tx{flex:1;padding:10px 12px 34px;min-width:0}
+.cpn .k{font-weight:700;font-size:16px;line-height:1.2}.cpn .k em{color:var(--red);font-style:normal}
+.cpn .v{font-size:36px;font-weight:800;font-style:italic;color:var(--red);line-height:1.05}.cpn .v.sm{font-size:26px}
+.cpn .ms{font-size:12.5px;color:#444}
+.cpn .nm{font-size:12px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpn .exp{display:inline-block;margin-top:4px;border:1px solid #F3B4B4;background:#FFF5F5;color:var(--red);border-radius:6px;font-size:11px;padding:1px 7px}
+.cpn .go{position:absolute;right:0;bottom:0;background:var(--grad);color:#fff;border:0;padding:8px 16px;border-radius:18px 0 20px 0;font-weight:700;font-size:15px}
+.cpn .go:disabled{background:#d8d0d0}
+.cpn .rib{position:absolute;top:10px;right:-26px;background:var(--grad);color:#fff;font-size:11px;font-weight:700;padding:2px 30px;transform:rotate(38deg)}
+
+/* ---------- REWARDS ---------- */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rw{background:#fff;border-radius:18px;padding:30px 8px 10px;box-shadow:var(--sh);position:relative;text-align:center;display:flex;flex-direction:column}
+.rw .pt{position:absolute;top:7px;left:7px;background:linear-gradient(180deg,#FFB03A,#FF7A00);color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px 2px 3px;border-radius:999px;display:flex;gap:4px;align-items:center}
+.rw .pt i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1A8,#FFC21A 60%,#D98E00);display:grid;place-items:center;color:#9a5b00;font-size:8px}
+.rw .ph{height:84px;display:grid;place-items:center;font-size:52px}.rw .ph img{max-width:100%;max-height:84px;object-fit:contain}
+.rw b{font-size:13.5px;line-height:1.3;margin:6px 0 2px;min-height:35px;display:flex;align-items:center;justify-content:center}
+.rw .st{font-size:11px;color:#999;margin-bottom:6px}
+.rw .go{margin-top:auto;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:6px 0;font-size:13px;font-weight:700}
+.rw .go:disabled{background:#E3DADA;color:#888}
 .reward{display:flex;gap:12px;align-items:center}
-.reward .ph{width:56px;height:56px;border-radius:16px;background:var(--pink);color:var(--red);display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.reward .ph{width:54px;height:54px;border-radius:16px;background:#FFF0F0;color:var(--red);display:grid;place-items:center;font-size:24px;flex-shrink:0}
 .reward .info{flex:1}
-.pts{color:var(--red);font-weight:800}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rw{background:#fff;border-radius:20px;padding:12px;box-shadow:var(--sh);display:flex;flex-direction:column;position:relative}
-.rw .ph{height:96px;display:grid;place-items:center;font-size:58px}.rw .ph img{max-width:100%;max-height:96px;object-fit:contain;border-radius:12px}
-.rw b{font-size:15px}.rw small{font-size:12px;color:#888}
-.rw .pr{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
-.rw .tag{position:absolute;top:8px;right:8px;background:var(--grad);color:#fff;font-size:11px;padding:2px 9px;border-radius:10px}
-.dots{display:flex;gap:5px;margin:12px 0}.dots span{flex:1;height:40px;border-radius:12px;background:#FFF0F0;color:#c77;display:grid;place-items:center;font-size:12px}.dots span.on{background:var(--grad);color:#fff;font-weight:700}
-.wheel-wrap{position:relative;width:280px;height:280px;margin:18px auto}
-#wheel{width:100%;height:100%;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 6px var(--red),0 12px 30px rgba(228,20,27,.35);position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99)}
+
+/* ---------- GAMES ---------- */
+.stage{border-radius:28px;padding:18px 10px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(120,0,10,.3);
+  background:radial-gradient(circle at 50% 42%,#D3121A 0,#7A0006 55%,#240002 100%)}
+.stage .cn{position:absolute;font-size:24px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.wheel-wrap{position:relative;width:300px;height:300px;max-width:82vw;max-height:82vw;margin:8px auto 16px}
+#wheel{width:100%;height:100%;border-radius:50%;border:13px solid #E4141B;position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,.99);
+  box-shadow:0 0 0 4px #FFC83D,0 0 0 9px #8a0006,0 16px 34px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.6)}
 .wl{position:absolute;left:50%;top:0;width:0;height:50%;transform-origin:50% 100%}
-.wl span{position:absolute;top:18px;left:-40px;width:80px;text-align:center;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
-.pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--red);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.hub{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid var(--red);display:grid;place-items:center;font-size:26px;z-index:2}
+.wl span{position:absolute;top:14px;left:-42px;width:84px;text-align:center;font-size:12.5px;font-weight:800;color:#8a0006;line-height:1.1}
+.wl em{display:block;font-style:normal;font-size:24px;margin-bottom:2px}
+.pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);border-left:16px solid transparent;border-right:16px solid transparent;border-top:32px solid #FFC83D;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.hub{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--grad);border:5px solid #fff;color:#fff;font-size:17px;font-weight:800;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.hub:disabled{background:linear-gradient(180deg,#bbb,#888)}
+.left{display:inline-block;background:rgba(0,0,0,.45);border:1.5px solid #FFC83D;color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:500}
+.left b{color:#FFC83D}
+.stage .cost{color:#FFE9A8;font-size:12.5px;margin-top:8px}
+.dots{display:flex;gap:5px;margin:12px 0}.dots span{flex:1;height:42px;border-radius:12px;background:#FFF0F0;color:#c77;display:grid;place-items:center;font-size:12px}.dots span.on{background:var(--grad);color:#fff;font-weight:700}
+
+/* ---------- NEWS ---------- */
+.act{border-radius:22px;overflow:hidden;box-shadow:var(--sh);margin-bottom:12px;cursor:pointer;position:relative}
+.act img{width:100%;display:block}
+.act.txt{color:#fff;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(50% 90% at 85% 60%,#FF4A2F 0,transparent 70%),linear-gradient(120deg,#120001,#6B0007 50%,#C40A10)}
+.act.txt b{font-size:24px;font-style:italic;font-weight:800;color:#FFD23F;line-height:1.1;max-width:75%}
+.act.txt p{font-size:13px;margin-top:4px;max-width:75%}
+.act .pill{align-self:flex-start;margin-top:10px;background:var(--grad);border:1.5px solid #fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+.act .big{position:absolute;right:8px;bottom:6px;font-size:76px}
+.nw{display:flex;gap:12px;background:#fff;border-radius:20px;padding:10px;box-shadow:var(--sh);margin-bottom:10px;cursor:pointer}
+.nw .im{width:112px;height:100px;border-radius:14px;object-fit:cover;flex-shrink:0;background:#FFE9E9;font-size:40px}
+.nw small.t{color:var(--red);font-size:12px;font-weight:600}
+.nw b{display:block;font-size:15.5px;margin:2px 0;line-height:1.25}
+.nw p{font-size:12.5px;color:#666;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nw a{display:block;text-align:right;color:var(--red);font-size:13px;font-weight:600;margin-top:2px}
+
+/* ---------- FORMS / MISC ---------- */
 label{display:block;margin:10px 0 4px;font-size:14px;color:#666}
 input{width:100%;padding:12px;border-radius:14px;border:1px solid #EBD3D3;background:#fff;font-size:16px;outline:none}
 input:focus{border-color:var(--red)}input:disabled{background:#f4f4f4}
 .list .it{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #F4E6E6;font-size:14px}
 .plus{color:var(--ok)}.minus{color:#dc2626}
-nav.tabbar{position:fixed;bottom:10px;left:10px;right:10px;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);border-radius:24px;box-shadow:0 10px 30px rgba(150,0,10,.22);padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));z-index:10}
-nav.tabbar button{background:none;border:0;color:#999;padding:7px 0;font-size:19px;border-radius:18px}
-nav.tabbar button span{display:block;font-size:11px;margin-top:2px}
-nav.tabbar button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgba(228,20,27,.3)}
-#modal{position:fixed;inset:0;background:rgba(40,0,0,.55);display:grid;place-items:center;z-index:50;padding:20px}
-#modal .box{background:#fff;color:#111;border-radius:26px;padding:22px;width:100%;max-width:360px;text-align:center;max-height:90vh;overflow:auto}
+nav.tabbar{position:fixed;left:10px;right:10px;bottom:10px;background:#fff;border-radius:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 10px 30px rgba(120,0,10,.22);z-index:10}
+nav.tabbar button{border:0;background:none;color:#555;padding:8px 0;border-radius:20px;font-size:22px}
+nav.tabbar button span{display:block;font-size:12px;margin-top:3px;font-weight:500}
+nav.tabbar button.on{background:var(--grad);color:#fff;box-shadow:0 8px 16px rgba(228,20,27,.35)}
+#modal{position:fixed;inset:0;background:rgba(30,0,0,.6);display:grid;place-items:center;z-index:50;padding:20px}
+#modal .box{background:#fff;color:#111;border-radius:26px;padding:22px;width:100%;max-width:380px;text-align:center;max-height:90vh;overflow:auto}
+#modal .box img.full{width:100%;border-radius:16px;margin-bottom:10px}
 .qr{display:flex;justify-content:center;margin:12px 0}#bc{width:100%;height:70px}.code{font-size:20px;font-weight:700;letter-spacing:2px}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;z-index:60;display:none;max-width:90%;text-align:center}
-#loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;font-size:18px;background:linear-gradient(135deg,#A9050B,#E4141B);color:#fff;z-index:100;padding:20px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;font-size:18px;background:linear-gradient(165deg,#0B0001,#6B0007);color:#fff;z-index:100;padding:20px}
 #loading .btn{background:#fff;color:var(--red);margin-top:12px}
 .friend{background:#06C755;color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;box-shadow:var(--sh)}
 .friend .btn{background:#fff;color:#06C755;box-shadow:none}
@@ -109,17 +194,23 @@ nav.tabbar button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgb
 <body>
 <div id="loading"><div><div style="font-size:64px">🐔</div>กำลังโหลด...</div></div>
 <div id="app" hidden>
-  <header class="hero">
-    <div class="top"><div class="lg"><img src="../img/logo.png" alt="" onerror="imgFail(this,'🛍️')"></div><div><h1 id="shopName">โก๋แจ็คไก่ทอด</h1><small id="tagline"></small></div></div>
-    <div class="ptsPill"><i class="fa-solid fa-coins"></i><span id="hdrPts"></span></div>
-    <img class="mascot" src="../img/mascot.png" alt="" onerror="imgFail(this,'🐔')">
+  <header class="hero" id="hero">
+    <div class="htop">
+      <div class="lg" id="logo"></div>
+      <div><h1 id="shopName"></h1><small id="tagline"></small></div>
+      <button class="bell" onclick="openNews()"><i class="fa-solid fa-bell"></i><b id="bellN" hidden>0</b></button>
+    </div>
+    <div class="coin"><i class="fa-solid fa-star"></i><span id="hdrPts"></span></div>
+    <div class="hhead" id="hhead"></div>
+    <img class="mascot" id="mascot" alt="">
   </header>
-  <div class="wrap">
+  <div class="wrap home" id="wrap">
     <div id="friendBox"></div>
     <section class="page on" id="p-home"></section>
     <section class="page" id="p-coupons"></section>
     <section class="page" id="p-rewards"></section>
     <section class="page" id="p-games"></section>
+    <section class="page" id="p-news"></section>
     <section class="page" id="p-me"></section>
   </div>
   <nav class="tabbar">
@@ -136,9 +227,14 @@ nav.tabbar button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgb
 <script>
 const CONFIG = {
   LIFF_ID: '2013282149-jSYclagq',
-  API_URL: 'https://script.google.com/macros/s/AKfycbzgkcIi_nGNFuTCDgqmkzVG2f3syXTWMVFs5c3DqrGRNtQ7aoeOwxGy3Q1pNu8T55Ab/exec',
-  TAGLINE: 'อร่อย คุ้ม สะดวกทุกการสั่ง',
-  BANNER: 'อร่อยทุกเมนู<br>การันตีความคุ้ม!'
+  API_URL: 'https://script.google.com/macros/s/AKfycbzgkcIi_nGNFuTCDgqmkzVG2f3syXTWMVFs5c3DqrGRNtQ7aoeOwxGy3Q1pNu8T55Ab/exec'
+};
+const HERO = {
+  coupons: ['คูปองสุดคุ้ม', 'สำหรับสมาชิก', 'เก็บคูปองได้ง่าย ใช้ได้จริง'],
+  rewards: ['แลกของรางวัล', 'ด้วยแต้มสะสม', 'เลือกของรางวัลที่คุณชอบได้เลย'],
+  games:   ['หมุนวงล้อ', 'ลุ้นรับรางวัล!', 'หมุนฟรีทุกวัน สำหรับสมาชิก'],
+  news:    ['กิจกรรม & ข่าวสาร', '', 'อัปเดตทุกความเคลื่อนไหว'],
+  me:      ['ข้อมูลของฉัน', '', 'โปรไฟล์ • ชวนเพื่อน • ประวัติแต้ม']
 };
 const QS = s => document.querySelector(s), QSA = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -146,7 +242,9 @@ const fmt = n => Number(n || 0).toLocaleString('th-TH');
 const dstr = d => d.toLocaleDateString('sv-SE');
 const today = () => dstr(new Date()), yesterday = () => dstr(new Date(Date.now() - 864e5));
 const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
-let S = null, idToken = '', wheelRot = 0, spinning = false;
+const thShort = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : '';
+let S = null, idToken = '', wheelRot = 0, spinning = false, PAGE = 'home', SLT = null;
+let CF = 'all', RF = 'all', NF = 'all', CL = [], RL = [], NL = [];
 
 async function api(action, p = {}) {
   const r = await fetch(CONFIG.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, idToken, ...p }) });
@@ -158,15 +256,29 @@ function toast(m) { const t = QS('#toast'); t.textContent = m; t.style.display =
 function openModal(h) { QS('#mbox').innerHTML = h; QS('#modal').hidden = false; }
 function closeModal() { QS('#modal').hidden = true; }
 async function act(fn) { try { await fn(); } catch (e) { toast(e.message); } }
+function chips(list, cur, fn) { return `<div class="chips">${list.map((x, i) => `<button class="${x[0] === cur ? 'on' : ''}" onclick="${fn}(${i})">${esc(x[1])}</button>`).join('')}</div>`; }
+function openLink(l) {
+  l = String(l || ''); if (!l) return;
+  if (l.startsWith('page:')) return go(l.slice(5));
+  if (/^https?:\/\//.test(l)) { try { liff.openWindow({ url: l, external: false }); } catch (e) { location.href = l; } }
+}
+
 function go(p) {
+  PAGE = p;
   QSA('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
   QSA('nav.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
-  window.scrollTo(0, 0);
+  QS('#wrap').classList.toggle('home', p === 'home');
+  renderHero(); window.scrollTo(0, 0);
+}
+function renderHero() {
+  const h = QS('#hero'), art = (S.banners || []).find(b => b.position === PAGE), t = HERO[PAGE];
+  h.className = 'hero' + (PAGE === 'home' ? ' home' : '') + (art ? ' art' : '');
+  h.style.backgroundImage = art ? `linear-gradient(180deg,rgba(0,0,0,.45),transparent 35%),url("${art.image}")` : '';
+  QS('#hhead').innerHTML = !art && t ? `<div class="t1">${t[0]}</div>${t[1] ? `<div class="t2">${t[1]}</div>` : ''}<div class="t3">${t[2]}</div>` : '';
 }
 
 async function boot() {
   try {
-    QS('#tagline').textContent = CONFIG.TAGLINE;
     const qs = new URLSearchParams(location.search);
     if (qs.get('ref')) localStorage.setItem('kj_ref', qs.get('ref'));
     await liff.init({ liffId: CONFIG.LIFF_ID });
@@ -174,18 +286,24 @@ async function boot() {
     idToken = liff.getIDToken();
     S = await api('m.login', { ref: qs.get('ref') || localStorage.getItem('kj_ref') || '' });
     localStorage.removeItem('kj_ref');
-    if (S.shop.name) { QS('#shopName').textContent = S.shop.name; document.title = S.shop.name + ' | สมาชิก'; }
+    const sh = S.shop;
+    QS('#shopName').textContent = sh.name || ''; QS('#tagline').textContent = sh.tagline || '';
+    document.title = (sh.name || '') + ' | สมาชิก';
+    QS('#logo').innerHTML = `<img src="${esc(sh.logo || '../img/logo.png')}" alt="" onerror="imgFail(this,'🛍️')">`;
+    const ms = QS('#mascot'); ms.onerror = () => imgFail(ms, '🐔'); ms.src = sh.mascot || '../img/mascot.png';
     QS('#loading').hidden = true; QS('#app').hidden = false;
     renderAll(); checkFriend();
-    if (qs.get('page')) go(qs.get('page'));
+    go(qs.get('page') || 'home');
     setInterval(() => { if (document.visibilityState === 'visible' && !spinning && S.orders.some(o => o.status !== 'done')) refresh(true); }, 20000);
   } catch (e) {
     QS('#loading').innerHTML = `<div><div style="font-size:48px">😢</div><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">ลองใหม่</button></div>`;
   }
 }
 async function refresh(silent) { try { S = await api('m.home'); if (!spinning) renderAll(); } catch (e) { if (!silent) toast(e.message); } }
-function renderAll() { QS('#hdrPts').textContent = fmt(S.member.points) + ' แต้ม'; renderHome(); renderCoupons(); renderRewards(); renderGames(); renderMe(); }
-
+function renderAll() {
+  QS('#hdrPts').textContent = fmt(S.member.points) + ' แต้ม';
+  renderHome(); renderCoupons(); renderRewards(); renderGames(); renderNews(); renderMe(); bellCount(); renderHero(); startSlider();
+}
 async function checkFriend() {
   try {
     const f = await liff.getFriendship();
@@ -193,51 +311,91 @@ async function checkFriend() {
   } catch (e) {}
 }
 
-/* ---------- QR / Barcode ---------- */
+/* ---------- QR ---------- */
 function showCode(title, code, sub) {
   openModal(`<h3>${esc(title)}</h3><div id="qr" class="qr"></div><svg id="bc"></svg><div class="code">${esc(code)}</div><p class="muted">${esc(sub || '')}</p><button class="btn full" onclick="closeModal()">ปิด</button>`);
   new QRCode(QS('#qr'), { text: code, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
   JsBarcode('#bc', code, { format: 'CODE128', height: 60, displayValue: false, margin: 0 });
 }
 const showMember = () => showCode('บัตรสมาชิก ' + S.member.displayName, S.member.memberId, 'ยื่นให้พนักงานสแกนเพื่อสะสมแต้ม');
-const showCoupon = i => { const c = S.coupons[i]; showCode(c.name, c.code, 'ให้พนักงานสแกนตอนชำระเงิน • หมดอายุ ' + (c.expireAt || '-')); };
-const showRd = i => { const d = S.redemptions[i]; showCode(d.rewardName, d.redeemId, 'แสดงที่รถเพื่อรับของรางวัล'); };
+const showCoupon = i => { const c = S.coupons[i]; showCode(c.name, c.code, 'ให้พนักงานสแกนตอนชำระเงิน • หมดอายุ ' + (thShort(c.expireAt) || '-')); };
+const showRd = i => { const d = S.redemptions[i]; showCode(d.rewardName, d.redeemId, 'แสดงที่ร้านเพื่อรับของรางวัล'); };
+
+/* ---------- SLIDER ---------- */
+function startSlider() {
+  clearInterval(SLT); const s = QS('#slider'); if (!s) return;
+  const t = s.querySelector('.track'), d = [...s.querySelectorAll('.sdots i')], n = d.length; if (n < 2) return;
+  const cur = () => Math.round(t.scrollLeft / t.clientWidth);
+  t.onscroll = () => { const i = cur(); d.forEach((x, j) => x.classList.toggle('on', i === j)); };
+  d.forEach((x, j) => x.onclick = e => { e.stopPropagation(); t.scrollTo({ left: j * t.clientWidth, behavior: 'smooth' }); });
+  SLT = setInterval(() => { if (PAGE !== 'home' || document.hidden) return; t.scrollTo({ left: ((cur() + 1) % n) * t.clientWidth, behavior: 'smooth' }); }, 4000);
+}
+function slideHTML(b) {
+  if (b.image) return `<div class="slide" data-l="${esc(b.link || '')}" onclick="openLink(this.dataset.l)"><img src="${esc(b.image)}" alt=""></div>`;
+  return `<div class="slide txt" data-l="${esc(b.link || 'page:news')}" onclick="openLink(this.dataset.l)"><small>${esc(b.kicker || 'โปรแรง! สมาชิกพิเศษ')}</small><b>${esc(b.title)}</b><p>${esc(b.detail || '')}</p><span class="pill">ดูรายละเอียด <i class="fa-solid fa-chevron-right"></i></span><div class="big">${b.emo || '🍗'}</div></div>`;
+}
 
 /* ---------- HOME ---------- */
 function renderHome() {
-  const m = S.member;
+  const m = S.member, B = S.banners || [];
   const pct = m.next ? Math.min(100, (m.totalSpent - m.curMin) / (m.next.min - m.curMin) * 100) : 100;
+  let slides = B.filter(b => b.position === 'home');
+  if (!slides.length) slides = S.promos.map((p, i) => ({ title: p.title, detail: p.detail, emo: ['🍗', '🥤', '🍱'][i % 3] }));
+  if (!slides.length) slides = [{ kicker: 'ยินดีต้อนรับ', title: S.shop.name || 'สมาชิก', detail: 'สะสมแต้ม แลกของ รับคูปองพิเศษ' }];
+  let strips = B.filter(b => b.position === 'promo').map(b => `<div class="strip" data-l="${esc(b.link || '')}" onclick="openLink(this.dataset.l)"><img src="${esc(b.image)}" alt=""></div>`);
+  if (!strips.length) strips = S.promos.slice(0, 3).map(p => `<div class="strip txt" onclick="go('news')"><div><b>${esc(p.title)}</b><small>${esc(p.detail || '')}</small></div><span class="pill">สั่งเลย <i class="fa-solid fa-chevron-right"></i></span></div>`);
   QS('#p-home').innerHTML = `
-  <div class="mcard tier-${esc(m.tier)}">
-    <div class="mc-top">${m.pictureUrl ? `<img src="${esc(m.pictureUrl)}" alt="">` : '<div class="av"><i class="fa-solid fa-user"></i></div>'}<div><b>${esc(m.displayName)}</b><div class="mc-id">${esc(m.memberId)}</div></div><span class="badge"><i class="fa-solid fa-crown"></i> ${esc(m.tier)}</span></div>
-    <div class="mc-pts"><b>${fmt(m.points)}</b> แต้ม</div>
+  <div class="slider" id="slider"><div class="track">${slides.map(slideHTML).join('')}</div>${slides.length > 1 ? `<div class="sdots">${slides.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>
+  <div class="mcard">
+    <div class="mtop">${m.pictureUrl ? `<img src="${esc(m.pictureUrl)}" alt="">` : '<div class="av"><i class="fa-solid fa-user"></i></div>'}<div><b>${esc(m.displayName)}</b><div class="id">${esc(m.memberId)}</div></div><span class="tier"><i class="fa-solid fa-star"></i> ${esc(m.tier)}</span></div>
+    <div class="ptsbig"><b>${fmt(m.points)}</b>แต้ม</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <small>${m.next ? `ซื้ออีก ฿${fmt(m.next.remain)} เลื่อนเป็น ${esc(m.next.name)}` : 'คุณอยู่ระดับสูงสุดแล้ว! 👑'}</small>
-    <small>ทุก ${S.shop.pointRate} บาท = 1 แต้ม • ระดับนี้รับแต้ม x${m.mult}</small>
-    <button class="btn full" onclick="showMember()"><i class="fa-solid fa-qrcode"></i> แสดง QR สะสมแต้ม</button>
+    <div class="minfo">${m.next ? `ซื้ออีก ฿${fmt(m.next.remain)} เพื่อเป็น ${esc(m.next.name)}` : 'คุณอยู่ระดับสูงสุดแล้ว! 👑'}<br>ทุก ${S.shop.pointRate} บาท = 1 แต้ม • ระดับนี้รับแต้ม x${m.mult}</div>
+    <button class="qrbtn" onclick="showMember()"><i class="fa-solid fa-qrcode"></i> แสดง QR สะสมแต้ม <i class="fa-solid fa-chevron-right"></i></button>
   </div>
-  ${S.orders.filter(o => o.status !== 'done').map(o => `<div class="queue ${o.status}">คิวที่ <b>${o.queueNo}</b> <span>${o.status === 'ready' ? '✅ พร้อมรับแล้ว! เชิญที่รถเลย' : '🔥 กำลังทอดให้ร้อนๆ...'}</span></div>`).join('')}
+  ${S.orders.filter(o => o.status !== 'done').map(o => `<div class="queue ${o.status}">คิวที่ <b>${o.queueNo}</b> <span>${o.status === 'ready' ? '✅ พร้อมรับแล้ว! เชิญที่ร้านเลย' : '🔥 กำลังทอดให้ร้อนๆ...'}</span></div>`).join('')}
   <div class="quick">
-    <button onclick="go('games')"><i class="fa-solid fa-calendar-check"></i>เช็คอิน</button>
-    <button onclick="go('games')"><i class="fa-solid fa-arrows-spin"></i>หมุนวงล้อ</button>
-    <button onclick="go('coupons')"><i class="fa-solid fa-ticket"></i>คูปอง (${S.coupons.length})</button>
+    <button onclick="go('games')"><i class="fa-regular fa-calendar-check"></i>เช็คอิน</button>
+    <button onclick="go('games')"><i class="fa-solid fa-dharmachakra"></i>หมุนวงล้อ</button>
+    <button onclick="go('coupons')"><i class="fa-solid fa-ticket"></i>คูปอง (${S.coupons.length})${S.coupons.length ? `<em class="nb">${S.coupons.length}</em>` : ''}</button>
     <button onclick="go('rewards')"><i class="fa-solid fa-gift"></i>แลกของ</button>
   </div>
-  <div class="banner"><b>${CONFIG.BANNER}</b><img src="../img/banner.png" alt="" onerror="imgFail(this,'🍗')"></div>
-  <h3 class="sec"><i class="fa-solid fa-location-dot"></i> รถจอดที่ไหน?</h3>
-  ${S.locations.length ? S.locations.slice(0, 3).map(l => `<div class="card loc"><div class="d ${l.date === today() ? 'now' : ''}">${l.date === today() ? 'วันนี้' : fmtDate(l.date)}</div><div style="flex:1"><b>${esc(l.place)}</b><br><small class="muted"><i class="fa-regular fa-clock"></i> ${esc(l.openTime)} - ${esc(l.closeTime)} ${esc(l.note || '')}</small></div>${l.mapUrl ? `<a class="btn sm" href="${esc(l.mapUrl)}" target="_blank"><i class="fa-solid fa-diamond-turn-right"></i> นำทาง</a>` : ''}</div>`).join('') : '<div class="card muted">รอประกาศจุดจอดเร็วๆ นี้</div>'}
-  ${S.promos.length ? '<h3 class="sec"><i class="fa-solid fa-fire"></i> โปรโมชั่น</h3>' + S.promos.map(p => `<div class="card promo">${p.image ? `<img src="${esc(p.image)}" alt="">` : ''}<b>${esc(p.title)}</b><br><small class="muted">${esc(p.detail || '')}${p.endDate ? ' • ถึง ' + fmtDate(p.endDate) : ''}</small></div>`).join('') : ''}
-  <h3 class="sec"><i class="fa-solid fa-trophy"></i> แก้วสะสม (${m.cups.length}/${S.cups.length})</h3>
-  <div class="cups">${S.cups.map(c => { const g = m.cups.includes(c.cupId); return `<div class="cup ${g ? 'got' : ''}" style="--c:${esc(c.color)}">${g ? '<span class="ck"><i class="fa-solid fa-check"></i></span>' : ''}<i class="fa-solid fa-trophy"></i><small>${esc(c.name)}</small></div>`; }).join('')}</div>
-  <p class="muted center" style="margin-top:8px;font-size:13px">สะสมครบทุกลาย รับคูปองพิเศษ!</p>`;
+  ${strips.length ? `<div class="shd"><b>โปรโมชั่นเพิ่มเติม</b><a onclick="go('news')">ดูทั้งหมด <i class="fa-solid fa-chevron-right"></i></a></div>${strips.join('')}` : ''}
+  <div class="shd"><b><i class="fa-solid fa-location-dot red"></i> ร้านอยู่ที่ไหนวันนี้?</b></div>
+  ${S.locations.length ? S.locations.slice(0, 3).map(l => `<div class="card loc"><div class="d ${l.date === today() ? 'now' : ''}">${l.date === today() ? 'วันนี้' : fmtDate(l.date)}</div><div style="flex:1"><b>${esc(l.place)}</b><br><small class="muted"><i class="fa-regular fa-clock"></i> ${esc(l.openTime)} - ${esc(l.closeTime)} ${esc(l.note || '')}</small></div>${l.mapUrl ? `<a class="btn sm" href="${esc(l.mapUrl)}" target="_blank">นำทาง</a>` : ''}</div>`).join('') : '<div class="card muted">รอประกาศเร็วๆ นี้</div>'}
+  ${S.cups.length ? `<div class="shd"><b><i class="fa-solid fa-trophy red"></i> แก้วสะสม (${m.cups.length}/${S.cups.length})</b></div>
+  <div class="cups">${S.cups.map(c => { const g = m.cups.includes(c.cupId); return `<div class="cup ${g ? 'got' : ''}" style="--c:${esc(c.color)}">${g ? '<span class="ck"><i class="fa-solid fa-check"></i></span>' : ''}<i class="fa-solid fa-trophy"></i><small>${esc(c.name)}</small></div>`; }).join('')}</div>` : ''}`;
 }
 
 /* ---------- COUPONS ---------- */
+const cpnCat = c => c.type === 'FREEITEM' ? 'free' : (c.type === 'AMOUNT' || c.type === 'PERCENT') ? 'disc' : 'other';
+function cpnView(c) {
+  if (c.type === 'PERCENT') return { k: 'ส่วนลด', v: c.value + '%' };
+  if (c.type === 'FREEITEM') return { k: '<em>ฟรี!</em> ' + esc(c.freeName || 'เมนู'), v: '1 ชิ้น', sm: 1 };
+  return { k: 'ส่วนลด', v: fmt(c.value) + '.-' };
+}
+function cpnCard(c, exp, btn, click, showName) {
+  const x = cpnView(c);
+  return `<div class="cpn" ${click ? `onclick="${click}"` : ''}>
+    <div class="im">${c.image ? `<img src="${esc(c.image)}" alt="" onerror="imgFail(this,'🍗')">` : `<div class="emo">${x.sm ? '🎁' : '🍗'}</div>`}</div>
+    <div class="tx">${showName ? `<div class="nm">${esc(c.name)}</div>` : ''}<div class="k">${x.k}</div><div class="v ${x.sm ? 'sm' : ''}">${x.v}</div>
+      <div class="ms">${Number(c.minSpend) > 0 ? 'เมื่อสั่งครบ ' + fmt(c.minSpend) + '.-' : 'ไม่มีขั้นต่ำ'}</div>${exp ? `<span class="exp">${exp}</span>` : ''}</div>
+    ${btn}</div>`;
+}
+function setCF(i) { CF = CL[i][0]; renderCoupons(); }
 function renderCoupons() {
-  QS('#p-coupons').innerHTML = `<div class="card phead"><h2><i class="fa-solid fa-ticket"></i> คูปองของฉัน</h2><small class="muted">แตะคูปองเพื่อแสดง QR ให้พนักงานสแกน</small></div>
-  ${S.coupons.map((c, i) => `<div class="coupon" onclick="showCoupon(${i})"><div class="l"><i class="fa-solid fa-drumstick-bite"></i></div><div class="r"><b>${esc(c.name)}</b><small>${esc(c.description || '')}</small><br><small>หมดอายุ: ${c.expireAt ? fmtDate(c.expireAt) : 'ไม่มีกำหนด'}</small></div><span class="use">ใช้เลย <i class="fa-solid fa-chevron-right"></i></span></div>`).join('') || '<div class="card muted center">ยังไม่มีคูปอง ลองแลกด้านล่าง หรือหมุนวงล้อดูสิ!</div>'}
-  <h3 class="sec"><i class="fa-solid fa-wand-magic-sparkles"></i> คูปองที่รับได้</h3>
-  ${S.claimable.map((c, i) => `<div class="card reward"><div class="ph"><i class="fa-solid fa-ticket"></i></div><div class="info"><b>${esc(c.name)}</b><br><small class="muted">${esc(c.description || '')}</small><div class="pts">${c.pointsCost ? c.pointsCost + ' แต้ม' : 'ฟรี!'}</div></div><button class="btn sm" ${S.member.points < c.pointsCost ? 'disabled' : ''} onclick="claim(${i})">${c.pointsCost ? 'แลก' : 'รับ'}</button></div>`).join('') || '<p class="muted">ยังไม่มีคูปองใหม่</p>'}`;
+  CL = [['all', 'ทั้งหมด'], ['disc', 'ส่วนลด'], ['free', 'ฟรีเมนู'], ['other', 'อื่นๆ']];
+  const ok = c => CF === 'all' || cpnCat(c) === CF;
+  const mine = S.coupons.map((c, i) => [c, i]).filter(([c]) => ok(c));
+  const cl = S.claimable.map((c, i) => [c, i]).filter(([c]) => ok(c));
+  QS('#p-coupons').innerHTML = chips(CL, CF, 'setCF') +
+    `<div class="shd" style="margin-top:4px"><b>คูปองของฉัน (${mine.length})</b><span class="muted" style="font-size:12px">แตะเพื่อแสดง QR</span></div>` +
+    (mine.map(([c, i]) => cpnCard(c, 'ใช้ได้ถึง ' + (thShort(c.expireAt) || 'ไม่มีกำหนด'), `<span class="go">ใช้เลย <i class="fa-solid fa-chevron-right"></i></span>`, `showCoupon(${i})`)).join('')
+      || '<div class="card muted center">ยังไม่มีคูปองในหมวดนี้</div>') +
+    `<div class="shd"><b>คูปองที่รับได้</b></div>` +
+    (cl.map(([c, i]) => cpnCard(c, c.validDays ? `ใช้ได้ ${c.validDays} วันหลังรับ` : (c.endDate ? 'ใช้ได้ถึง ' + thShort(c.endDate) : ''),
+      `<button class="go" ${S.member.points < c.pointsCost ? 'disabled' : ''} onclick="event.stopPropagation();claim(${i})">${c.pointsCost ? c.pointsCost + ' แต้ม' : 'รับฟรี'} <i class="fa-solid fa-chevron-right"></i></button>`, '', true)).join('')
+      || '<p class="muted center">ยังไม่มีคูปองใหม่</p>');
 }
 function claim(i) {
   const c = S.claimable[i];
@@ -246,13 +404,18 @@ function claim(i) {
 }
 
 /* ---------- REWARDS ---------- */
+const RW_EMO = { 'ของกิน': '🍗', 'เครื่องดื่ม': '🥤', 'ของใช้': '👜' };
+function setRF(i) { RF = RL[i][0]; renderRewards(); }
 function renderRewards() {
   const m = S.member;
-  QS('#p-rewards').innerHTML = `<div class="card phead center"><small class="muted">แต้มของคุณ</small><div class="pts" style="font-size:42px;line-height:1.1">${fmt(m.points)}</div></div>
-  ${S.redemptions.length ? '<h3 class="sec"><i class="fa-solid fa-hourglass-half"></i> รอรับที่รถ (แตะเพื่อแสดง QR)</h3>' + S.redemptions.map((d, i) => `<div class="card reward" onclick="showRd(${i})"><div class="ph"><i class="fa-solid fa-gift"></i></div><div class="info"><b>${esc(d.rewardName)}</b><br><small class="muted">${esc(d.redeemId)}</small></div><span class="btn sm yel">QR</span></div>`).join('') : ''}
-  <h3 class="sec"><i class="fa-solid fa-gift"></i> ของรางวัลทั้งหมด</h3>
-  <div class="rgrid">${S.rewards.map((r, i) => { const dis = m.points < r.pointsCost || (r.stock !== '' && Number(r.stock) <= 0); return `<div class="rw">${r.stock !== '' ? `<span class="tag">เหลือ ${r.stock}</span>` : ''}<div class="ph">${r.image ? `<img src="${esc(r.image)}" alt="" onerror="imgFail(this,'🎁')">` : '🍗'}</div><b>${esc(r.name)}</b><small>${esc(r.description || '')}</small><div class="pr"><span class="pts">${fmt(r.pointsCost)} แต้ม</span><button class="btn sm" ${dis ? 'disabled' : ''} onclick="redeem(${i})">แลก</button></div></div>`; }).join('')}</div>
-  ${S.rewards.length ? '' : '<p class="muted">ยังไม่มีของรางวัล</p>'}`;
+  const cats = [...new Set(['ของกิน', 'เครื่องดื่ม', 'ของใช้', ...S.rewards.map(r => r.category).filter(Boolean)])];
+  RL = [['all', 'ทั้งหมด'], ...cats.map(c => [c, c])];
+  const list = S.rewards.map((r, i) => [r, i]).filter(([r]) => RF === 'all' || r.category === RF);
+  QS('#p-rewards').innerHTML = chips(RL, RF, 'setRF') +
+    (S.redemptions.length ? '<div class="shd" style="margin-top:4px"><b>⏳ รอรับที่ร้าน</b><span class="muted" style="font-size:12px">แตะเพื่อแสดง QR</span></div>' + S.redemptions.map((d, i) => `<div class="card reward" onclick="showRd(${i})"><div class="ph"><i class="fa-solid fa-gift"></i></div><div class="info"><b>${esc(d.rewardName)}</b><br><small class="muted">${esc(d.redeemId)}</small></div><span class="btn sm yel">QR</span></div>`).join('') : '') +
+    `<div class="rgrid">${list.map(([r, i]) => { const out = r.stock !== '' && Number(r.stock) <= 0, dis = m.points < r.pointsCost || out;
+      return `<div class="rw"><span class="pt"><i class="fa-solid fa-star"></i>${fmt(r.pointsCost)} แต้ม</span><div class="ph">${r.image ? `<img src="${esc(r.image)}" alt="" onerror="imgFail(this,'🎁')">` : (RW_EMO[r.category] || '🎁')}</div><b>${esc(r.name)}</b><div class="st">${out ? 'หมดแล้ว' : r.stock !== '' ? 'เหลือ ' + r.stock : '&nbsp;'}</div><button class="go" ${dis ? 'disabled' : ''} onclick="redeem(${i})">แลกเลย <i class="fa-solid fa-chevron-right"></i></button></div>`; }).join('')}</div>` +
+    (list.length ? '' : '<p class="muted center">ยังไม่มีของรางวัลในหมวดนี้</p>');
 }
 function redeem(i) {
   const r = S.rewards[i];
@@ -260,7 +423,7 @@ function redeem(i) {
   act(async () => {
     const res = await api('m.redeem', { rewardId: r.rewardId });
     await refresh();
-    if (res.redemption) showCode(res.redemption.rewardName, res.redemption.redeemId, 'แสดง QR นี้ที่รถเพื่อรับของ');
+    if (res.redemption) showCode(res.redemption.rewardName, res.redemption.redeemId, 'แสดง QR นี้ที่ร้านเพื่อรับของ');
     else toast('🎉 ได้รับคูปองแล้ว ดูที่หน้าคูปอง');
   });
 }
@@ -270,22 +433,26 @@ function renderGames() {
   const m = S.member, done = S.checkedInToday, cont = done || m.lastCheckin === yesterday();
   const filled = done ? ((m.streak - 1) % 7) + 1 : (cont ? m.streak % 7 : 0);
   const left = S.spin.limit ? Math.max(0, S.spin.limit - S.spin.usedToday) : '∞';
-  QS('#p-games').innerHTML = `<div class="card phead"><h2><i class="fa-solid fa-gamepad"></i> กิจกรรม</h2><small class="muted">สะสมแต้มฟรีทุกวัน</small></div>
-  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b><i class="fa-solid fa-calendar-check red"></i> เช็คอินรายวัน</b><span class="muted" style="font-size:13px">ต่อเนื่อง ${cont ? m.streak : 0} วัน</span></div>
+  const dis = spinning || left === 0 || m.points < S.spin.cost || !S.spin.prizes.length;
+  QS('#p-games').innerHTML = `<div class="stage">
+    <span class="cn" style="left:6%;top:10%">🪙</span><span class="cn" style="right:7%;top:16%">🪙</span><span class="cn" style="left:4%;bottom:22%">🎁</span><span class="cn" style="right:5%;bottom:26%">🪙</span>
+    <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" style="transform:rotate(${wheelRot}deg)"></div><button class="hub" id="spinBtn" ${dis ? 'disabled' : ''} onclick="spin()">เริ่มหมุน</button></div>
+    <div class="left">คุณสามารถหมุนได้อีก <b>${left}</b> ครั้งในวันนี้</div>
+    <div class="cost">ใช้ ${S.spin.cost} แต้ม/ครั้ง • แต้มคงเหลือ ${fmt(m.points)}</div>
+  </div>
+  <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><b><i class="fa-regular fa-calendar-check red"></i> เช็คอินรายวัน</b><span class="muted" style="font-size:13px">ต่อเนื่อง ${cont ? m.streak : 0} วัน</span></div>
     <div class="dots">${[1,2,3,4,5,6,7].map(d => `<span class="${d <= filled ? 'on' : ''}">${d === 7 ? '<i class="fa-solid fa-gift"></i>' : 'วัน ' + d}</span>`).join('')}</div>
     <button class="btn full" ${done ? 'disabled' : ''} onclick="checkin()">${done ? 'เช็คอินแล้ววันนี้ ✔' : 'เช็คอินรับแต้ม'}</button>
   </div>
-  <div class="card center"><b><i class="fa-solid fa-arrows-spin red"></i> วงล้อนำโชค</b>
-    <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" style="transform:rotate(${wheelRot}deg)"></div><div class="hub">🐔</div></div>
-    <button class="btn yel full" id="spinBtn" ${spinning || left === 0 || m.points < S.spin.cost || !S.spin.prizes.length ? 'disabled' : ''} onclick="spin()">หมุนเลย! (ใช้ ${S.spin.cost} แต้ม)</button>
-    <p class="muted" style="margin-top:6px;font-size:13px">วันนี้หมุนได้อีก ${left} ครั้ง</p>
-  </div>`;
+  <div class="card" onclick="go('news')" style="cursor:pointer;display:flex;align-items:center;gap:10px"><i class="fa-solid fa-bullhorn red" style="font-size:22px"></i><div style="flex:1"><b>กิจกรรม & ข่าวสาร</b><br><small class="muted">ดูกิจกรรมสะสมแต้มทั้งหมด</small></div><i class="fa-solid fa-chevron-right muted"></i></div>`;
   drawWheel();
 }
 function drawWheel() {
   const ps = S.spin.prizes, n = ps.length; if (!n) return; const a = 360 / n, w = QS('#wheel');
-  w.style.background = `conic-gradient(${ps.map((p, i) => `${p.color || '#E4141B'} ${i * a}deg ${(i + 1) * a}deg`).join(',')})`;
-  w.innerHTML = ps.map((p, i) => `<div class="wl" style="transform:rotate(${i * a + a / 2}deg)"><span>${esc(p.label)}</span></div>`).join('');
+  const pal = n % 2 ? ['#FFF4DC', '#FFD99A', '#FFE8BF'] : ['#FFF4DC', '#FFD99A'];
+  const ico = p => p.type === 'points' ? '⭐' : p.type === 'coupon' ? '🎁' : '🍀';
+  w.style.background = `conic-gradient(${ps.map((p, i) => `${pal[i % pal.length]} ${i * a}deg ${(i + 1) * a}deg`).join(',')})`;
+  w.innerHTML = ps.map((p, i) => `<div class="wl" style="transform:rotate(${i * a + a / 2}deg)"><span><em>${ico(p)}</em>${esc(p.label)}</span></div>`).join('');
 }
 function checkin() {
   act(async () => {
@@ -310,15 +477,44 @@ async function spin() {
   } catch (e) { spinning = false; toast(e.message); renderGames(); }
 }
 
+/* ---------- NEWS ---------- */
+const NTYPE = { activity: 'กิจกรรม', news: 'ข่าวสาร', alert: 'แจ้งเตือน' };
+function setNF(i) { NF = NL[i][0]; renderNews(); }
+function bellCount() {
+  const seen = localStorage.getItem('kj_seen') || '';
+  const n = (S.news || []).filter(x => String(x.date) > seen).length, b = QS('#bellN');
+  b.textContent = n > 9 ? '9+' : n; b.hidden = !n;
+}
+function openNews() {
+  const mx = (S.news || []).reduce((a, x) => String(x.date) > a ? String(x.date) : a, localStorage.getItem('kj_seen') || '');
+  localStorage.setItem('kj_seen', mx); bellCount(); go('news');
+}
+function renderNews() {
+  NL = [['all', 'ทั้งหมด'], ['activity', 'กิจกรรม'], ['news', 'ข่าวสาร'], ['alert', 'แจ้งเตือน']];
+  const L = (S.news || []).map((x, i) => [x, i]).filter(([x]) => NF === 'all' || x.type === NF);
+  QS('#p-news').innerHTML = chips(NL, NF, 'setNF') + (L.map(([x, i]) => x.type === 'activity'
+    ? (x.image ? `<div class="act" onclick="newsOpen(${i})"><img src="${esc(x.image)}" alt=""></div>`
+               : `<div class="act txt" onclick="newsOpen(${i})"><b>${esc(x.title)}</b><p>${esc(x.detail || '')}</p><span class="pill">ดูรายละเอียด <i class="fa-solid fa-chevron-right"></i></span><div class="big">🎁</div></div>`)
+    : `<div class="nw" onclick="newsOpen(${i})">${x.image ? `<img class="im" src="${esc(x.image)}" alt="">` : `<div class="im emo">${x.type === 'alert' ? '🔔' : '📰'}</div>`}<div style="flex:1;min-width:0"><small class="t"><i class="fa-regular fa-calendar"></i> ${NTYPE[x.type] || 'ข่าวสาร'}${x.date ? ' • ' + thShort(x.date) : ''}</small><b>${esc(x.title)}</b><p>${esc(x.detail || '')}</p><a>อ่านเพิ่มเติม <i class="fa-solid fa-chevron-right"></i></a></div></div>`
+  ).join('') || '<div class="card muted center">ยังไม่มีข่าวสาร</div>');
+}
+function newsOpen(i) {
+  const x = S.news[i];
+  openModal(`${x.image ? `<img class="full" src="${esc(x.image)}" alt="">` : ''}<small class="red">${NTYPE[x.type] || ''}${x.date ? ' • ' + thShort(x.date) : ''}</small><h3 style="margin:4px 0 8px">${esc(x.title)}</h3><p style="text-align:left;white-space:pre-wrap;font-size:14px">${esc(x.detail || '')}</p>
+    ${x.link ? `<button class="btn full" data-l="${esc(x.link)}" onclick="closeModal();openLink(this.dataset.l)">ไปที่ลิงก์</button>` : ''}<button class="btn full ghost" onclick="closeModal()">ปิด</button>`);
+}
+
 /* ---------- ME ---------- */
 function renderMe() {
   const m = S.member, incomplete = !(m.phone && m.birthday);
-  QS('#p-me').innerHTML = `<div class="card phead"><h2><i class="fa-solid fa-user"></i> ข้อมูลของฉัน</h2></div>
+  QS('#p-me').innerHTML = `
   <div class="card">
+    <div class="mtop">${m.pictureUrl ? `<img src="${esc(m.pictureUrl)}" alt="">` : '<div class="av"><i class="fa-solid fa-user"></i></div>'}<div><b>${esc(m.displayName)}</b><div class="id">${esc(m.memberId)}</div></div><span class="tier"><i class="fa-solid fa-star"></i> ${esc(m.tier)}</span></div>
     <label>เบอร์โทรศัพท์</label><input id="ph" type="tel" inputmode="numeric" value="${esc(m.phone)}" placeholder="08xxxxxxxx">
     <label>วันเกิด (รับคูปองวันเกิด 🎂)</label><input id="bd" type="date" value="${esc(m.birthday)}" ${m.birthday ? 'disabled' : ''}>
     <button class="btn full" onclick="saveProfile()">บันทึก${incomplete && S.shop.profilePoints ? ` (กรอกครบรับ +${S.shop.profilePoints} แต้ม)` : ''}</button>
   </div>
+  <div class="card" onclick="openNews()" style="cursor:pointer;display:flex;align-items:center;gap:10px"><i class="fa-solid fa-bell red" style="font-size:22px"></i><div style="flex:1"><b>กิจกรรม & ข่าวสาร</b><br><small class="muted">อัปเดตทุกความเคลื่อนไหว</small></div><i class="fa-solid fa-chevron-right muted"></i></div>
   <div class="card center"><b><i class="fa-solid fa-user-plus red"></i> ชวนเพื่อนรับแต้ม</b><p class="muted" style="font-size:14px">เพื่อนสมัครผ่านลิงก์ของคุณ รับคนละ +${S.shop.referralPoints} แต้ม</p>
     <div class="code red" style="margin:8px 0">${esc(m.referralCode)}</div><button class="btn yel full" onclick="shareRef()"><i class="fa-solid fa-share-nodes"></i> แชร์ให้เพื่อน</button></div>
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b><i class="fa-solid fa-clock-rotate-left red"></i> ประวัติแต้ม</b><button class="btn sm ghost" onclick="loadHistory()">ดูประวัติ</button></div><div id="hist" class="list"></div></div>
@@ -329,7 +525,7 @@ function saveProfile() {
 }
 async function shareRef() {
   const url = (S.shop.liffUrl || location.origin) + '?ref=' + S.member.referralCode;
-  const text = `🐔 มาเป็นสมาชิก ${S.shop.name || 'โก๋แจ็คไก่ทอด'} กัน!\nสมัครผ่านลิงก์นี้รับแต้มฟรี กรอบ อร่อย เต็มคำ!\n${url}`;
+  const text = `🐔 มาเป็นสมาชิก ${S.shop.name || ''} กัน!\nสมัครผ่านลิงก์นี้รับแต้มฟรี กรอบ อร่อย เต็มคำ!\n${url}`;
   try {
     if (liff.isApiAvailable('shareTargetPicker')) await liff.shareTargetPicker([{ type: 'text', text }]);
     else { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); }
