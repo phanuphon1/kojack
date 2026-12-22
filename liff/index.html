@@ -189,6 +189,7 @@ nav.tabbar button.on{background:var(--grad);color:#fff;box-shadow:0 8px 16px rgb
 #loading .btn{background:#fff;color:var(--red);margin-top:12px}
 .friend{background:#06C755;color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;box-shadow:var(--sh)}
 .friend .btn{background:#fff;color:#06C755;box-shadow:none}
+.hero.home .htop>div,.hero.home .coin{display:none!important}
 </style>
 </head>
 <body>
@@ -355,7 +356,7 @@ function renderHome() {
   </div>
   ${S.orders.filter(o => o.status !== 'done').map(o => `<div class="queue ${o.status}">คิวที่ <b>${o.queueNo}</b> <span>${o.status === 'ready' ? '✅ พร้อมรับแล้ว! เชิญที่ร้านเลย' : '🔥 กำลังทอดให้ร้อนๆ...'}</span></div>`).join('')}
   <div class="quick">
-    <button onclick="go('games')"><i class="fa-regular fa-calendar-check"></i>เช็คอิน</button>
+    <button onclick="openNews()"><i class="fa-solid fa-bullhorn"></i>ข่าวสาร</button>
     <button onclick="go('games')"><i class="fa-solid fa-dharmachakra"></i>หมุนวงล้อ</button>
     <button onclick="go('coupons')"><i class="fa-solid fa-ticket"></i>คูปอง (${S.coupons.length})${S.coupons.length ? `<em class="nb">${S.coupons.length}</em>` : ''}</button>
     <button onclick="go('rewards')"><i class="fa-solid fa-gift"></i>แลกของ</button>
@@ -430,8 +431,7 @@ function redeem(i) {
 
 /* ---------- GAMES ---------- */
 function renderGames() {
-  const m = S.member, done = S.checkedInToday, cont = done || m.lastCheckin === yesterday();
-  const filled = done ? ((m.streak - 1) % 7) + 1 : (cont ? m.streak % 7 : 0);
+  const m = S.member;
   const left = S.spin.limit ? Math.max(0, S.spin.limit - S.spin.usedToday) : '∞';
   const dis = spinning || left === 0 || m.points < S.spin.cost || !S.spin.prizes.length;
   QS('#p-games').innerHTML = `<div class="stage">
@@ -440,13 +440,10 @@ function renderGames() {
     <div class="left">คุณสามารถหมุนได้อีก <b>${left}</b> ครั้งในวันนี้</div>
     <div class="cost">ใช้ ${S.spin.cost} แต้ม/ครั้ง • แต้มคงเหลือ ${fmt(m.points)}</div>
   </div>
-  <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><b><i class="fa-regular fa-calendar-check red"></i> เช็คอินรายวัน</b><span class="muted" style="font-size:13px">ต่อเนื่อง ${cont ? m.streak : 0} วัน</span></div>
-    <div class="dots">${[1,2,3,4,5,6,7].map(d => `<span class="${d <= filled ? 'on' : ''}">${d === 7 ? '<i class="fa-solid fa-gift"></i>' : 'วัน ' + d}</span>`).join('')}</div>
-    <button class="btn full" ${done ? 'disabled' : ''} onclick="checkin()">${done ? 'เช็คอินแล้ววันนี้ ✔' : 'เช็คอินรับแต้ม'}</button>
-  </div>
-  <div class="card" onclick="go('news')" style="cursor:pointer;display:flex;align-items:center;gap:10px"><i class="fa-solid fa-bullhorn red" style="font-size:22px"></i><div style="flex:1"><b>กิจกรรม & ข่าวสาร</b><br><small class="muted">ดูกิจกรรมสะสมแต้มทั้งหมด</small></div><i class="fa-solid fa-chevron-right muted"></i></div>`;
+  <div class="card" onclick="go('news')" style="cursor:pointer;display:flex;align-items:center;gap:10px;margin-top:14px"><i class="fa-solid fa-bullhorn red" style="font-size:22px"></i><div style="flex:1"><b>กิจกรรม & ข่าวสาร</b><br><small class="muted">ดูกิจกรรมสะสมแต้มทั้งหมด</small></div><i class="fa-solid fa-chevron-right muted"></i></div>`;
   drawWheel();
 }
+
 function drawWheel() {
   const ps = S.spin.prizes, n = ps.length; if (!n) return; const a = 360 / n, w = QS('#wheel');
   const pal = n % 2 ? ['#FFF4DC', '#FFD99A', '#FFE8BF'] : ['#FFF4DC', '#FFD99A'];
@@ -523,13 +520,19 @@ function renderMe() {
 function saveProfile() {
   act(async () => { S = await api('m.profile', { phone: QS('#ph').value, birthday: QS('#bd').value }); renderAll(); toast('บันทึกแล้ว ✔'); });
 }
-async function shareRef() {
-  const url = (S.shop.liffUrl || location.origin) + '?ref=' + S.member.referralCode;
-  const text = `🐔 มาเป็นสมาชิก ${S.shop.name || ''} กัน!\nสมัครผ่านลิงก์นี้รับแต้มฟรี กรอบ อร่อย เต็มคำ!\n${url}`;
-  try {
-    if (liff.isApiAvailable('shareTargetPicker')) await liff.shareTargetPicker([{ type: 'text', text }]);
-    else { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); }
-  } catch (e) { toast('แชร์ไม่สำเร็จ'); }
+function shareRef() {
+  const url = (S.shop.liffUrl || location.origin + location.pathname) + '?ref=' + S.member.referralCode;
+  openModal(`<div style="font-size:48px">🤝</div><h3>ชวนเพื่อนรับแต้ม</h3>
+    <p class="muted" style="font-size:14px">ส่งลิงก์นี้ให้เพื่อน เมื่อเพื่อนสมัครสมาชิก รับคนละ +${S.shop.referralPoints} แต้ม</p>
+    <input id="refUrl" readonly value="${esc(url)}" onclick="this.select()" style="margin-top:12px;font-size:13px;text-align:center">
+    <button class="btn full" onclick="copyRef()"><i class="fa-regular fa-copy"></i> คัดลอกลิงก์</button>
+    <button class="btn full ghost" onclick="closeModal()">ปิด</button>`);
+}
+async function copyRef() {
+  const el = QS('#refUrl');
+  try { await navigator.clipboard.writeText(el.value); }
+  catch (e) { el.select(); el.setSelectionRange(0, 99999); try { document.execCommand('copy'); } catch (x) {} }
+  toast('✅ คัดลอกลิงก์แล้ว นำไปวางส่งให้เพื่อนได้เลย');
 }
 function loadHistory() {
   act(async () => {
