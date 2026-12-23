@@ -190,6 +190,124 @@ nav.tabbar button.on{background:var(--grad);color:#fff;box-shadow:0 8px 16px rgb
 .friend{background:#06C755;color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;box-shadow:var(--sh)}
 .friend .btn{background:#fff;color:#06C755;box-shadow:none}
 .hero.home .htop>div,.hero.home .coin{display:none!important}
+/* ================= THEME ดำ-ทอง v3 ================= */
+:root{--gold:#F5C542;--red:#F5C542;--ink:#F4E9CC;--mut:#A89770;--bg:#050505;--line:#C9962C;
+  --gold-g:linear-gradient(180deg,#FFF1B8 0%,#F7CF55 40%,#D99A1E 75%,#B07612 100%);--grad:var(--gold-g);
+  --card:linear-gradient(160deg,#1B1B1B 0%,#0E0E0E 60%,#151105 100%);
+  --glow:0 0 0 1px rgba(255,214,102,.22),0 0 20px rgba(245,197,66,.25);--sh:0 8px 22px rgba(0,0,0,.6)}
+body{background:#050505;color:var(--ink)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FFD970' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23FFC83D'/%3E%3Cstop offset='1' stop-color='%23FFD970' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)'%3E%3Cpath d='M-20 60 C120 0 260 140 420 40' stroke-width='2' opacity='.7'/%3E%3Cpath d='M-20 95 C140 30 250 170 420 75' stroke-width='1' opacity='.5'/%3E%3Cpath d='M-20 640 C110 560 280 720 420 600' stroke-width='2.5' opacity='.6'/%3E%3Cpath d='M-20 685 C150 600 260 760 420 655' stroke-width='1' opacity='.45'/%3E%3Cpath d='M-20 860 C130 780 270 900 420 820' stroke-width='2' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat,
+  radial-gradient(60% 25% at 50% 0,rgba(245,197,66,.14),transparent 70%),radial-gradient(70% 25% at 50% 100%,rgba(245,197,66,.12),transparent 70%),#050505}
+.muted{color:var(--mut)!important}.red,.gd{color:var(--gold)!important}
+
+/* หัวหน้า: ซ่อนโลโก้/ชื่อร้าน/สโลแกน/แต้ม ทุกหน้า + หน้าแรกไม่มีหัว */
+.htop>div,.coin{display:none!important}
+.hero:not(.art){background:transparent!important}
+.hero{min-height:190px}
+.hero.home{display:none!important}
+.wrap.home{margin-top:14px!important}
+.wrap{margin-top:-20px}
+.bell{background:rgba(0,0,0,.6);border:1.5px solid var(--line);color:var(--gold)}
+.bell b{background:#E4141B;border-color:#111}
+.hhead .t1{color:transparent;background:var(--gold-g);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 3px 0 #4a3000) drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.hhead .t2{color:#fff}.hhead .t3{color:#E9D9A8}
+
+/* การ์ดทั่วไป */
+.card,.mcard,.cpn,.rw,.nw,.quick button,.chips,.queue,.strip.txt{background:var(--card)!important;border:1.5px solid var(--line);box-shadow:var(--glow),var(--sh);color:var(--ink)}
+.card b,.shd b{color:#fff}.shd a{color:var(--gold)}
+
+/* สไลด์ */
+.slider{overflow:visible!important;border:0!important;box-shadow:none!important;margin-bottom:30px}
+.track{border-radius:22px;border:2px solid #E9B949;box-shadow:0 0 0 1px rgba(255,230,150,.35),0 0 26px rgba(245,197,66,.45)}
+.slide.txt{background:radial-gradient(60% 90% at 85% 60%,rgba(245,197,66,.35),transparent 70%),linear-gradient(120deg,#000,#1a1406 55%,#3a2a08)!important}
+.slide.txt b{color:transparent;background:var(--gold-g);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 3px 0 #4a3000)}
+.slide .pill{background:var(--gold-g);color:#1a1200;border-color:#FFE08A}
+.sdots{bottom:-24px}.sdots i{width:9px;height:9px;border-radius:50%;background:#555}
+.sdots i.on{width:9px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.sarw{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.8);border:2px solid var(--gold);color:var(--gold);font-size:14px;display:grid;place-items:center;box-shadow:0 0 12px rgba(245,197,66,.45)}
+.sarw.l{left:-10px}.sarw.r{right:-10px}
+
+/* บัตรสมาชิก */
+.mcard{border-width:2px;border-radius:26px;background:radial-gradient(120% 70% at 100% 0,rgba(245,197,66,.13),transparent 55%),var(--card)!important;
+  box-shadow:0 0 0 1px rgba(255,214,102,.35),0 0 30px rgba(245,197,66,.35),inset 0 1px 0 rgba(255,255,255,.07)}
+.mtop img,.mtop .av{border:3px solid var(--gold);box-shadow:0 0 12px rgba(245,197,66,.4)}
+.av{background:#1a1a1a;color:var(--gold)}
+.mtop b{color:#fff;font-size:24px}.mtop .id{color:#9d9d9d}
+.tier{background:rgba(0,0,0,.45)!important;border:2px solid var(--gold);color:#FFE7A0;box-shadow:0 0 12px rgba(245,197,66,.3)}
+.tier i{color:var(--gold)}
+.ptsbig{color:#fff}
+.ptsbig b{background:var(--gold-g);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:62px;filter:drop-shadow(0 3px 0 #5a3c00)}
+.bar{background:#2b2b2b;border:1px solid #3a3a3a}.bar i{background:var(--gold-g)}
+.minfo{color:#EDEDED}
+
+/* ปุ่ม */
+.qrbtn,.btn,.btn.yel{background:var(--gold-g)!important;color:#1A1200!important;border:1px solid #FFE08A;box-shadow:0 0 0 1px rgba(255,230,150,.4),0 6px 18px rgba(245,197,66,.35)}
+.qrbtn{font-weight:700}
+.btn.ghost{background:transparent!important;color:var(--gold)!important;border:1.5px solid var(--line)!important;box-shadow:none}
+.btn:disabled,.hub:disabled{filter:grayscale(1);opacity:.45}
+.quick button{color:var(--ink)}.quick button>i{color:var(--gold)}
+.nb{background:#E4141B;border-color:#111}
+
+/* แท็บกรอง */
+.chips button{background:#161616;color:#E9D9A8;border:1px solid #3a2e12}
+.chips button.on{background:var(--gold-g);color:#1a1200;border-color:#FFE08A;box-shadow:0 0 14px rgba(245,197,66,.4)}
+
+/* หน้าแรก อื่นๆ */
+.queue b{color:var(--gold)}.queue.ready{border-color:#4ade80}
+.strip{border:1.5px solid var(--line)}.strip.txt b{color:var(--gold)}
+.strip.txt .pill{background:var(--gold-g);color:#1a1200}
+.loc .d{background:#1c160a;color:var(--gold);border:1px solid #5a4515}
+.loc .d.now{background:var(--gold-g);color:#1a1200}
+.cup{background:#141414;border-color:#3a2e12}.cup.got{border-color:var(--gold)}.cup small{color:#E9D9A8}
+
+/* คูปอง */
+.cpn .im{background:#1f1608}
+.cpn .k{color:#fff}.cpn .k em{color:var(--gold)}
+.cpn .v{color:transparent;background:var(--gold-g);-webkit-background-clip:text;background-clip:text}
+.cpn .ms{color:#ccc}.cpn .nm{color:#9d9d9d}
+.cpn .exp{background:rgba(245,197,66,.08);border-color:#7a5c17;color:var(--gold)}
+.cpn .go{background:var(--gold-g);color:#1a1200}.cpn .go:disabled{background:#333;color:#888}
+
+/* แลกของ */
+.rw b{color:#fff}.rw .st{color:#8a8a8a}
+.rw .pt,.rw .go{background:var(--gold-g);color:#1a1200}
+.rw .go:disabled{background:#2a2a2a;color:#777}
+.reward .ph,.nw .im{background:#1c160a;color:var(--gold)}
+
+/* วงล้อ */
+.stage{background:radial-gradient(circle at 50% 42%,#3A2A08 0,#120D02 55%,#000 100%)!important;border:2px solid var(--line);box-shadow:0 0 26px rgba(245,197,66,.35)}
+#wheel{border-color:#C9962C;box-shadow:0 0 0 4px #FFE08A,0 0 0 9px #3a2a08,0 0 30px rgba(245,197,66,.5),inset 0 0 0 3px rgba(255,230,150,.5)}
+.wl span{color:#FFD970}
+.pointer{border-top-color:#FFE08A}
+.hub{background:var(--gold-g);color:#1a1200;border-color:#111}
+.left{background:rgba(0,0,0,.6);border-color:var(--gold)}.left b{color:var(--gold)}
+.stage .cost{color:#E9D9A8}
+
+/* ข่าวสาร */
+.act{border:1.5px solid var(--line)}
+.act.txt{background:radial-gradient(50% 90% at 85% 60%,rgba(245,197,66,.3),transparent 70%),linear-gradient(120deg,#000,#1a1406 50%,#3a2a08)}
+.act.txt b{color:var(--gold)}.act .pill{background:var(--gold-g);color:#1a1200;border-color:#FFE08A}
+.nw small.t,.nw a{color:var(--gold)}.nw b{color:#fff}.nw p{color:#bbb}
+
+/* ฟอร์ม / ป๊อปอัพ / แถบล่าง */
+label{color:#BFAE7E}
+input{background:#0d0d0d;border:1px solid #5a4515;color:#F4E9CC;color-scheme:dark}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,66,.15)}
+input:disabled{background:#1a1a1a;color:#888}
+.list .it{border-color:#2a2a2a}.plus{color:#4ade80}
+nav.tabbar{background:linear-gradient(180deg,#141414,#070707);border:1.5px solid var(--line);box-shadow:0 0 0 1px rgba(255,214,102,.2),0 0 26px rgba(245,197,66,.3),0 10px 30px rgba(0,0,0,.8)}
+nav.tabbar button{color:var(--gold);border:2px solid transparent}
+nav.tabbar button span{color:#F4E9CC}
+nav.tabbar button.on{background:radial-gradient(circle at 50% 30%,rgba(245,197,66,.18),rgba(0,0,0,.6))!important;border-color:var(--gold);box-shadow:0 0 16px rgba(245,197,66,.45);color:var(--gold)}
+nav.tabbar button.on span{color:var(--gold);font-weight:700}
+#modal{background:rgba(0,0,0,.78)}
+#modal .box{background:var(--card);border:1.5px solid var(--line);color:var(--ink);box-shadow:0 0 30px rgba(245,197,66,.3)}
+#modal h3{color:#fff}
+.qr{background:#fff;padding:10px;border-radius:14px;width:max-content;margin:12px auto}
+#bc{background:#fff;border-radius:10px;padding:6px}.code{color:var(--gold)}
+#toast{background:#111;border:1px solid var(--gold);color:#F4E9CC}
+#loading{background:radial-gradient(circle at 50% 40%,#2a1f06,#000 70%)!important;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -325,11 +443,17 @@ const showRd = i => { const d = S.redemptions[i]; showCode(d.rewardName, d.redee
 /* ---------- SLIDER ---------- */
 function startSlider() {
   clearInterval(SLT); const s = QS('#slider'); if (!s) return;
-  const t = s.querySelector('.track'), d = [...s.querySelectorAll('.sdots i')], n = d.length; if (n < 2) return;
+  const t = s.querySelector('.track'), d = [...s.querySelectorAll('.sdots i')], n = d.length;
+  s.querySelectorAll('.sarw').forEach(x => x.remove());
+  if (n < 2) return;
   const cur = () => Math.round(t.scrollLeft / t.clientWidth);
+  const to = i => t.scrollTo({ left: ((i + n) % n) * t.clientWidth, behavior: 'smooth' });
   t.onscroll = () => { const i = cur(); d.forEach((x, j) => x.classList.toggle('on', i === j)); };
-  d.forEach((x, j) => x.onclick = e => { e.stopPropagation(); t.scrollTo({ left: j * t.clientWidth, behavior: 'smooth' }); });
-  SLT = setInterval(() => { if (PAGE !== 'home' || document.hidden) return; t.scrollTo({ left: ((cur() + 1) % n) * t.clientWidth, behavior: 'smooth' }); }, 4000);
+  d.forEach((x, j) => x.onclick = e => { e.stopPropagation(); to(j); });
+  s.insertAdjacentHTML('beforeend', '<button class="sarw l"><i class="fa-solid fa-chevron-left"></i></button><button class="sarw r"><i class="fa-solid fa-chevron-right"></i></button>');
+  s.querySelector('.sarw.l').onclick = e => { e.stopPropagation(); to(cur() - 1); };
+  s.querySelector('.sarw.r').onclick = e => { e.stopPropagation(); to(cur() + 1); };
+  SLT = setInterval(() => { if (PAGE !== 'home' || document.hidden) return; to(cur() + 1); }, 4000);
 }
 function slideHTML(b) {
   if (b.image) return `<div class="slide" data-l="${esc(b.link || '')}" onclick="openLink(this.dataset.l)"><img src="${esc(b.image)}" alt=""></div>`;
@@ -351,7 +475,7 @@ function renderHome() {
     <div class="mtop">${m.pictureUrl ? `<img src="${esc(m.pictureUrl)}" alt="">` : '<div class="av"><i class="fa-solid fa-user"></i></div>'}<div><b>${esc(m.displayName)}</b><div class="id">${esc(m.memberId)}</div></div><span class="tier"><i class="fa-solid fa-star"></i> ${esc(m.tier)}</span></div>
     <div class="ptsbig"><b>${fmt(m.points)}</b>แต้ม</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="minfo">${m.next ? `ซื้ออีก ฿${fmt(m.next.remain)} เพื่อเป็น ${esc(m.next.name)}` : 'คุณอยู่ระดับสูงสุดแล้ว! 👑'}<br>ทุก ${S.shop.pointRate} บาท = 1 แต้ม • ระดับนี้รับแต้ม x${m.mult}</div>
+    <div class="minfo">${m.next ? `ซื้ออีก ฿${fmt(m.next.remain)} เพื่อเป็น <b class="gd">${esc(m.next.name)}</b>` : 'คุณอยู่ระดับสูงสุดแล้ว! 👑'}<br>ทุก ${S.shop.pointRate} บาท = 1 แต้ม • ระดับนี้รับแต้ม <b class="gd">x${m.mult}</b></div>
     <button class="qrbtn" onclick="showMember()"><i class="fa-solid fa-qrcode"></i> แสดง QR สะสมแต้ม <i class="fa-solid fa-chevron-right"></i></button>
   </div>
   ${S.orders.filter(o => o.status !== 'done').map(o => `<div class="queue ${o.status}">คิวที่ <b>${o.queueNo}</b> <span>${o.status === 'ready' ? '✅ พร้อมรับแล้ว! เชิญที่ร้านเลย' : '🔥 กำลังทอดให้ร้อนๆ...'}</span></div>`).join('')}
@@ -446,7 +570,7 @@ function renderGames() {
 
 function drawWheel() {
   const ps = S.spin.prizes, n = ps.length; if (!n) return; const a = 360 / n, w = QS('#wheel');
-  const pal = n % 2 ? ['#FFF4DC', '#FFD99A', '#FFE8BF'] : ['#FFF4DC', '#FFD99A'];
+    const pal = n % 2 ? ['#151515', '#3A2A08', '#262626'] : ['#151515', '#3A2A08'];
   const ico = p => p.type === 'points' ? '⭐' : p.type === 'coupon' ? '🎁' : '🍀';
   w.style.background = `conic-gradient(${ps.map((p, i) => `${pal[i % pal.length]} ${i * a}deg ${(i + 1) * a}deg`).join(',')})`;
   w.innerHTML = ps.map((p, i) => `<div class="wl" style="transform:rotate(${i * a + a / 2}deg)"><span><em>${ico(p)}</em>${esc(p.label)}</span></div>`).join('');
