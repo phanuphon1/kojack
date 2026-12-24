@@ -1015,5 +1015,122 @@ QS('#bannerTxt').innerHTML = CONFIG.BANNER;
 if (location.hash === '#display') startDisplay();
 else if (TOKEN && ME) start().catch(() => logout());
 </script>
+<script>
+/* ================= v3: โหลดเร็วขึ้น + บริจาคแต้ม ================= */
+const CC = {};   // แคชข้อมูลแต่ละเมนู: เปิดซ้ำแสดงทันที แล้วอัปเดตเบื้องหลัง
+async function cached(key, action, p, render) {
+  const has = key in CC;
+  if (has) { try { render(CC[key]); } catch (e) {} } else busy(1);
+  try { const d = await api(action, p); CC[key] = d; render(d); return d; }
+  catch (e) { toast(e.message, 'err'); }
+  finally { if (!has) busy(0); }
+}
+async function prefetch() {
+  if (!TOKEN || !ME) return;
+  const L = [['mem:', { action: 'a.members', q: '' }], ['rd:pending', { action: 'a.redemptions', status: 'pending' }]];
+  if (ME.role === 'admin') ['Products', 'Coupons', 'Rewards', 'Settings'].forEach(s => L.push(['ent:' + s, { action: 'a.list', sheet: s }]));
+  try { const r = await api('a.batch', { calls: L.map(x => x[1]) }); r.forEach((x, i) => { if (x.ok && !(L[i][0] in CC)) CC[L[i][0]] = x.data; }); } catch (e) {}
+}
+const keepSel = (id, v) => { const s = QS(id); if (v && [...s.options].some(o => o.value === v)) s.value = v; };
+
+/* แดชบอร์ด: จาก 3 คำขอ เหลือ 1 */
+async function loadDash() {
+  if (!TOKEN) return;
+  let d; try { d = await api('a.dash'); } catch (e) { return; }
+  DASH = { today: d.today, yest: d.yest, rep: d.totalMembers === undefined ? null : { totalMembers: d.totalMembers, newMembers: d.newMembers } };
+  updBadge();
+  const cnt = {};
+  DASH.today.filter(o => o.status !== 'void').forEach(o => (o.items || []).forEach(l => cnt[l.productId] = (cnt[l.productId] || 0) + Number(l.qty)));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+  const np = top ? top[0] : ((B.products[0] || {}).productId || '');
+  if (np !== POP) { POP = np; renderCats(); }
+  renderKpi();
+}
+
+function loadMembers() {
+  const q = QS('#mq').value.trim();
+  return cached('mem:' + q, 'a.members', { q }, r => {
+    MEMS = r; const admin = ME.role === 'admin';
+    QS('#mlist').innerHTML = `<p class="muted">พบ ${r.length} คน (แสดงสูงสุด 200)</p>` + table(
+      ['รหัส', 'ชื่อ', 'เบอร์', 'ระดับ', 'แต้ม', 'ยอดซื้อสะสม', 'แก้ว', 'วันเกิด', 'สมัครเมื่อ', 'จัดการ'],
+      r.map((m, i) => [esc(m.memberId), esc(m.displayName), esc(m.phone), esc(m.tier), `<b>${fmt(m.points)}</b>`, '฿' + fmt(m.totalSpent), m.cups.length + '/5', esc(m.birthday), esc(String(m.createdAt).slice(0, 10)),
+        `<button onclick="useMember(${i})"><i class="fa-solid fa-receipt"></i> ใช้ในบิล</button>${admin ? `<button onclick="adjPts(${i})">± แต้ม</button>` : ''}`]));
+  });
+}
+function loadRedeem() {
+  const st = QS('#rst').value;
+  return cached('rd:' + st, 'a.redemptions', { status: st }, r => {
+    REDS = r;
+    QS('#rlist').innerHTML = table(['รหัส', 'สมาชิก', 'ของรางวัล', 'แต้ม', 'สถานะ', 'เวลาแลก', 'ส่งมอบเมื่อ', 'ผู้ส่งมอบ', ''],
+      r.map(d => [esc(d.redeemId), esc(d.memberId), esc(d.rewardName), fmt(d.points), d.status === 'pending' ? '<b class="red">รอรับ</b>' : '<span class="ok">รับแล้ว</span>', esc(d.createdAt), esc(d.doneAt), esc(d.staff),
+        d.status === 'pending' ? `<button class="btn g" onclick="if(confirm('ยืนยันส่งมอบของรางวัล?'))completeRd('${esc(d.redeemId)}')"><i class="fa-solid fa-check"></i> ส่งมอบ</button>` : '']));
+  });
+}
+
+/* จัดการข้อมูล */
+const _rc = ENT.Rewards.f.find(f => f[0] === 'category'); if (_rc) _rc[2] = 'sel:ไก่ทอด|เครื่องดื่ม|ของพรีเมียม|อื่นๆ';
+if (!ENT.Rewards.f.some(f => f[0] === 'badge')) { ENT.Rewards.f.splice(3, 0, ['badge', 'ป้ายมุมการ์ด (เช่น ยอดนิยม)']); ENT.Rewards.cols.push('badge'); }
+ENT.Donations = { t: '❤️ บริจาคแต้ม', key: 'donateId', cols: ['donateId', 'memberId', 'points', 'pieces', 'createdAt'],
+  hint: 'รายการบริจาคแต้มของสมาชิก • ยอดรวมรายเดือน: ไปแท็บ 📊 รายงาน แล้วเลือกวันที่ 1 ถึงสิ้นเดือน • อัตราแลก (DONATE_RATE) แก้ได้ที่ 🔧 ตั้งค่าร้าน',
+  f: [['donateId', 'รหัส'], ['memberId', 'รหัสสมาชิก'], ['points', 'แต้ม', 'n'], ['pieces', 'จำนวนน่อง', 'n'], ['createdAt', 'เวลา']] };
+function loadEnt(name) {
+  CUR = name; const e = ENT[name];
+  QS('#entSel').innerHTML = Object.entries(ENT).map(([k, x]) => `<button class="${k === name ? 'on' : ''}" onclick="loadEnt('${k}')">${x.t}</button>`).join('');
+  return cached('ent:' + name, 'a.list', { sheet: name }, r => {
+    if (CUR !== name) return; ROWS = r;
+    QS('#entList').innerHTML = `<div class="toolbar" style="margin-top:12px"><button class="btn" onclick="editEnt(-1)"><i class="fa-solid fa-plus"></i> เพิ่มใหม่</button><button onclick="delete CC['ent:'+CUR];loadEnt(CUR)"><i class="fa-solid fa-rotate"></i> รีเฟรช</button></div><div class="hint">${e.hint}</div>` +
+      table([...e.cols.map(c => c === 'image' ? 'รูป' : esc(lbl(e, c))), 'จัดการ'], r.map((x, i) => [...e.cols.map(c => show(x[c], name === 'Settings' && c === 'value' && isImgKey(x.key) ? 'img' : typ(e, c))),
+        `<button onclick="editEnt(${i})"><i class="fa-solid fa-pen"></i></button><button onclick="delEnt(${i})"><i class="fa-regular fa-trash-can"></i></button>`]));
+  });
+}
+saveEnt = (o => async function (i) { delete CC['ent:' + CUR]; return o(i); })(saveEnt);
+delEnt = (o => async function (i) { delete CC['ent:' + CUR]; return o(i); })(delEnt);
+
+function loadMkt() {
+  return cached('ent:Coupons', 'a.list', { sheet: 'Coupons' }, cps => {
+    const v = [QS('#icp').value, QS('#itg').value, QS('#btg').value];
+    QS('#icp').innerHTML = cps.filter(c => isT(c.active)).map(c => `<option value="${esc(c.couponId)}">${esc(c.name)} (${esc(c.couponId)})</option>`).join('');
+    const tiers = B.tiers.map(t => `<option value="tier:${esc(t)}">เฉพาะระดับ ${esc(t)}</option>`).join('');
+    QS('#itg').innerHTML = `<option value="all">สมาชิกทุกคน</option>${tiers}<option value="ids">ระบุรายคน</option>`;
+    QS('#btg').innerHTML = `<option value="all">เพื่อนทุกคนของ LINE OA</option>${tiers}`;
+    keepSel('#icp', v[0]); keepSel('#itg', v[1]); keepSel('#btg', v[2]);
+  });
+}
+function loadReport() {
+  if (!QS('#rf').value) { QS('#rf').value = today(); QS('#rt').value = today(); }
+  const f = QS('#rf').value, t = QS('#rt').value;
+  return cached('rep:' + f + '_' + t, 'a.report', { from: f, to: t }, r => {
+    const K = (l, v) => `<div class="kpi">${l}<b>${v}</b></div>`;
+    QS('#kpi').innerHTML = [K('ยอดขายสุทธิ', '฿' + fmt(r.total)), K('จำนวนบิล', fmt(r.orders)), K('เฉลี่ย/บิล', '฿' + fmt(r.avg)), K('ส่วนลดรวม', '฿' + fmt(r.discount)),
+      K('บิลจากสมาชิก', Math.round(r.memberRatio * 100) + '%'), K('คูปองที่ถูกใช้', fmt(r.couponsUsed)), K('แต้มที่แจก', fmt(r.pointsIssued)),
+      K('สมาชิกใหม่ / ทั้งหมด', fmt(r.newMembers) + ' / ' + fmt(r.totalMembers)), K('บิลยกเลิก', fmt(r.voids)),
+      K('❤️ แต้มบริจาค', fmt(r.donatePoints || 0) + ' แต้ม'), K('🍗 น่องไก่ที่ต้องเลี้ยง', fmt(r.donatePieces || 0) + ' น่อง')].join('');
+    const hrs = Object.keys(r.byHour).sort(), days = Object.keys(r.byDay).sort(), pays = Object.keys(r.byPay);
+    draw('chH', 'bar', hrs.map(h => h + ':00'), hrs.map(h => r.byHour[h]), 'ยอดขายรายชั่วโมง (บาท)');
+    draw('chD', 'line', days, days.map(d => r.byDay[d]), 'ยอดขายรายวัน (บาท)');
+    draw('chP', 'doughnut', pays.map(payName), pays.map(p => r.byPay[p]), 'ช่องทางชำระเงิน');
+    QS('#top').innerHTML = table(['#', 'เมนู', 'จำนวน', 'ยอดขาย'], r.top.map((p, i) => [i + 1, esc(p.name), fmt(p.qty), '฿' + fmt(p.amount)]));
+    QS('#low').innerHTML = table(['สินค้า', 'คงเหลือ'], r.lowStock.map(p => [esc(p.name), `<b class="red">${p.stock}</b>`]));
+  });
+}
+
+/* เปิด/ปิดกะ: แสดงทันทีจากข้อมูลที่มี แล้วอัปเดตเบื้องหลัง */
+function renderShift(s) {
+  B.shift = s || null; renderShiftBadge();
+  QS('#shiftBox').innerHTML = !s
+    ? `<h3>💰 เปิดกะ</h3><p class="muted">นับเงินทอนในลิ้นชักก่อนเริ่มขาย</p><label>เงินทอนตั้งต้น (บาท)</label><input id="oc" type="number" inputmode="numeric" value="0"><button class="btn big g" onclick="openShift()">เปิดกะ</button>`
+    : `<h3>💰 กะปัจจุบัน</h3><p>เปิดโดย <b>${esc(s.staff)}</b><br>เมื่อ ${esc(s.openAt)}<br>เงินทอนตั้งต้น ฿${fmt(s.openCash)}</p>
+       <label>เงินสดที่นับได้จริงตอนปิดกะ (บาท)</label><input id="cc" type="number" inputmode="numeric">
+       <label>หมายเหตุ</label><input id="cn"><button class="btn big" onclick="closeShift()">ปิดกะ & สรุปยอด</button>`;
+}
+async function loadShift() { renderShift(B.shift); try { renderShift(await api('a.shift', {})); } catch (e) { toast(e.message, 'err'); } }
+async function openShift() {
+  const r = await run(() => api('a.shift', { op: 'open', openCash: Number(QS('#oc').value || 0) }));
+  if (r) { toast('เปิดกะแล้ว ✔'); renderShift(r); }
+}
+
+start = (o => async function () { await o(); prefetch(); })(start);
+if (TOKEN && ME) setTimeout(prefetch, 2000);
+</script>
 </body>
 </html>
